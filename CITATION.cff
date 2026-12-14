@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated ICTIIA paper."
+title: "Plant BEP Dashboard"
+type: software
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/arifmuamardev/plant-bep-dashboard"
+authors:
+  - family-names: Wahid
+    given-names: "Arif Mu'amar"
+  - family-names: Mukti
+    given-names: "Gilang Dely"
+preferred-citation:
+  type: conference-paper
+  title: "An Integrated IoT and Cloud-Based Contextual Traceability Platform for Controlled Plant Bioelectric Potential Experiments"
+  authors:
+    - family-names: Wahid
+      given-names: "Arif Mu'amar"
+    - family-names: Nambo
+      given-names: Hidetaka
+  conference:
+    name: "2026 3rd International Conference on Technology Innovation and Its Applications (ICTIIA)"
+  year: 2026
+  doi: 10.1109/ICTIIA70925.2026.11717113
+  start: 1
+  end: 6

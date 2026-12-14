@@ -1,0 +1,27 @@
+name: Source content and screenshot verification
+on:
+  push:
+    branches: [main, 'publication/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify tracked source and approved synthetic evidence
+        run: python3 scripts/publication_audit.py
+      - name: Save bounded content-check receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-content-audit
+          path: ${{ runner.temp }}/source-content-audit.json
+          if-no-files-found: warn
+          retention-days: 14

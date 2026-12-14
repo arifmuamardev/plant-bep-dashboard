@@ -1,0 +1,180 @@
+name: Firmware and synthetic browser verification
+on:
+  push:
+    branches: [main, 'publication/**']
+    paths:
+      - 'BEP IoT Arduino/**'
+      - 'docs/licenses/**'
+      - 'scripts/collect_license_evidence.py'
+      - 'tests/browser/**'
+      - 'app/**'
+      - 'database/**'
+      - 'resources/**'
+      - 'routes/**'
+      - 'config/**'
+      - 'composer.lock'
+      - 'package-lock.json'
+      - '.github/workflows/hardware-demo-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  firmware:
+    name: ESP32 source compile (no flashing)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: '1.6.0'
+      - name: Install pinned ESP32 core and libraries
+        run: |
+          arduino-cli config init
+          arduino-cli config set directories.user "$RUNNER_TEMP/arduino-user"
+          arduino-cli config set directories.data "$RUNNER_TEMP/arduino-data"
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.13
+          arduino-cli lib update-index
+          arduino-cli lib install "WiFiManager@2.0.17" "LiquidCrystal_PCF8574@2.3.0" "Adafruit BusIO@1.17.4" "RTClib@2.1.4" "BH1750@1.3.0" "Adafruit Unified Sensor@1.2.0" "DHT sensor library@1.4.7" "ArduinoJson@7.4.3"
+      - name: Verify pinned LCD license and inventory installed libraries
+        run: |
+          python3 scripts/collect_license_evidence.py firmware "$RUNNER_TEMP/firmware-licenses" "$RUNNER_TEMP/arduino-data/packages/esp32/hardware/esp32/3.3.13" "$RUNNER_TEMP/arduino-user/libraries"
+          python3 - <<'PY'
+          import json, os, pathlib
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "firmware-licenses"
+          inv = json.loads((root / "inventory.json").read_text())
+          lcd = next(r for r in inv["records"] if r["package"] == "LiquidCrystal_PCF8574")
+          assert lcd["version"] == "2.3.0" and lcd["architectures"] == "*"
+          assert all(r["package"] != "LiquidCrystal I2C" for r in inv["records"])
+          pinned = pathlib.Path("docs/licenses/LiquidCrystal_PCF8574-2.3.0-LICENSE.txt").read_text().strip()
+          assert any((root / n["file"]).read_text().strip() == pinned for n in lcd["notice_files"])
+          print("PASS: replacement LCD package and exact BSD-3-Clause notice verified; old library absent.")
+          PY
+      - name: Compile the real release sketch with dummy local configuration
+        run: |
+          set -euo pipefail
+          SKETCH="$RUNNER_TEMP/chamber_monitoring_v2_3"
+          mkdir -p "$SKETCH"
+          cp "BEP IoT Arduino/chamber_monitoring_v2_3.ino" "$SKETCH/"
+          cp "BEP IoT Arduino/device_config.example.h" "$SKETCH/device_config.h"
+          arduino-cli version
+          arduino-cli core list
+          arduino-cli lib list
+          arduino-cli compile --fqbn esp32:esp32:esp32 "$SKETCH" 2>&1 | tee "$RUNNER_TEMP/esp32-compile.txt"
+      - name: Save installed firmware license evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-license-evidence
+          path: ${{ runner.temp }}/firmware-licenses/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Save compile log only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: esp32-compile-evidence
+          path: ${{ runner.temp }}/esp32-compile.txt
+          if-no-files-found: warn
+          retention-days: 7
+  browser:
+    name: Isolated PostgreSQL and Chromium synthetic demonstration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: plant_bep_browser_ci
+          POSTGRES_USER: plant_bep_browser_ci
+          POSTGRES_PASSWORD: disposable-browser-ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U plant_bep_browser_ci -d plant_bep_browser_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      APP_ENV: testing
+      APP_DEBUG: 'false'
+      APP_URL: http://127.0.0.1:8000
+      APP_TIMEZONE: UTC
+      IOT_SOURCE_TIMEZONE: UTC
+      IOT_DISPLAY_TIMEZONE: UTC
+      APP_LOCALE: en
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: '5432'
+      DB_DATABASE: plant_bep_browser_ci
+      DB_USERNAME: plant_bep_browser_ci
+      DB_PASSWORD: disposable-browser-ci
+      DB_URL: ''
+      DB_SSLMODE: disable
+      BEP_WEATHER_ENABLED: 'false'
+      BEP_COPILOT_ENABLED: 'false'
+      GEMINI_API_KEY: ''
+      TELEGRAM_BOT_TOKEN: ''
+      TELEGRAM_CHAT_ID: ''
+      BROADCAST_CONNECTION: 'null'
+      VITE_REVERB_APP_KEY: ''
+      BEP_BROWSER_FIXTURE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, dom, curl, pdo_pgsql
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install locked application dependencies and Chromium
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci --no-audit --no-fund
+          npm run build
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+      - name: Prepare disposable database and synthetic fixture
+        run: |
+          set -euo pipefail
+          cp .env.example .env
+          php artisan key:generate --force
+          php artisan migrate --force
+          password=$(openssl rand -hex 24)
+          echo "::add-mask::$password"
+          echo "BEP_BROWSER_PASSWORD=$password" >> "$GITHUB_ENV"
+          echo "BEP_BROWSER_OUTPUT=$RUNNER_TEMP/bep-browser-output" >> "$GITHUB_ENV"
+          echo "BEP_BROWSER_FIXTURE_FILE=$RUNNER_TEMP/bep-browser-fixture.json" >> "$GITHUB_ENV"
+          BEP_BROWSER_PASSWORD="$password" php tests/browser/seed_demo.php "$RUNNER_TEMP/bep-browser-fixture.json"
+      - name: Exercise local application and capture real screenshots
+        run: |
+          set -euo pipefail
+          php artisan serve --host=127.0.0.1 --port=8000 >"$RUNNER_TEMP/bep-server.log" 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/login >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/login >/dev/null
+          python tests/browser/verify_demo.py
+      - name: Save synthetic screenshots and test receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-browser-evidence
+          path: ${{ runner.temp }}/bep-browser-output/
+          if-no-files-found: warn
+          retention-days: 7
