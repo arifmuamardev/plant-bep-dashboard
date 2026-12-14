@@ -1,0 +1,109 @@
+name: Resolve release dependency advisories
+on:
+  push:
+    branches: [oss/dependency-remediation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resolve:
+    if: github.ref == 'refs/heads/oss/dependency-remediation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, dom, curl, sqlite3, pdo_sqlite, pdo_pgsql
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve supported Composer versions
+        run: composer update --no-install --no-scripts --no-plugins --no-interaction --prefer-dist --no-progress
+      - name: Resolve Vite and compatible Laravel integration
+        run: |
+          npm pkg set 'engines.node=>=22.12.0'
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev 'vite@^8.0.0' 'laravel-vite-plugin@^3.0.0'
+          npm update --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm audit fix --package-lock-only --ignore-scripts --no-fund || true
+      - name: Strict dependency advisory gates
+        run: |
+          composer validate --no-check-publish
+          composer audit --locked --no-interaction
+          npm audit --package-lock-only --audit-level=low
+      - name: Install and build proposed locks
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci --no-audit --no-fund
+          cp .env.example .env
+          php artisan key:generate --force
+          npm run build
+      - name: Run PHP tests
+        env:
+          APP_ENV: testing
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ':memory:'
+          DB_URL: ''
+          BEP_WEATHER_ENABLED: 'false'
+          BEP_COPILOT_ENABLED: 'false'
+        run: php artisan test
+      - name: Save only dependency manifests and locks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proposed-dependency-locks
+          path: |
+            composer.json
+            composer.lock
+            package.json
+            package-lock.json
+          if-no-files-found: error
+          retention-days: 3
+  save:
+    needs: resolve
+    if: github.ref == 'refs/heads/oss/dependency-remediation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: proposed-dependency-locks
+          path: ${{ runner.temp }}/proposed-locks
+      - name: Commit only tested dependency manifests to remediation branch
+        env:
+          PROPOSAL_DIR: ${{ runner.temp }}/proposed-locks
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git ls-remote origin refs/heads/oss/dependency-remediation | cut -f1)" = "$EXPECTED_HEAD"
+          python3 - <<'PY'
+          import json, pathlib, os, shutil
+          src = pathlib.Path(os.environ["PROPOSAL_DIR"])
+          names = {"composer.json", "composer.lock", "package.json", "package-lock.json"}
+          assert {p.name for p in src.iterdir()} == names
+          for name in sorted(names):
+              p = src / name
+              assert p.is_file() and not p.is_symlink() and p.stat().st_size < 5_000_000
+              json.loads(p.read_text())
+              shutil.copyfile(p, pathlib.Path(name))
+          PY
+          git add -- composer.json composer.lock package.json package-lock.json
+          git diff --cached --stat
+          if git diff --cached --quiet; then
+            echo "No dependency changes to commit."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "build: update dependencies and lockfiles after advisory and runtime checks"
+          git push origin HEAD:refs/heads/oss/dependency-remediation
