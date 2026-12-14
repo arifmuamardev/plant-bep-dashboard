@@ -1,0 +1,40 @@
+{
+  "status": "PASS_BROWSER_AND_BOUNDED_PUBLICATION_AUDIT",
+  "browser": {
+    "run": 49286939715,
+    "commit": "05571b6a0c16f74ce170be5f689d3d7cae05d8b4",
+    "artifact": 16751293633,
+    "sessions": 2,
+    "environmental_records": 120,
+    "stimulus_events": 4,
+    "biological_measurements": 0,
+    "comparison_points_per_trial": 60,
+    "desktop_width_px": 1440,
+    "mobile_width_px": 390,
+    "screenshots_reviewed": 8,
+    "page_errors": 0,
+    "http_5xx": 0,
+    "blocked_nonlocal_requests": 0,
+    "external_network_policy": "deny all non-loopback browser requests"
+  },
+  "audit": {
+    "run": 49287144855,
+    "commit": "6d39428d6969537e3904900d6b449a6676a0da59",
+    "artifact": 16749184964,
+    "reachable_commits": 13,
+    "unique_blobs": 225,
+    "blocking_patterns": 0,
+    "unexpected_binary_files": 0,
+    "chart_cdn_references": 0,
+    "composer_entries": 126,
+    "npm_entries": 153,
+    "missing_declared_licenses": 0
+  },
+  "limitations": [
+    "Only fetched reachable Git history scanned.",
+    "Manual attribution and redistribution compliance review pending.",
+    "Physical hardware, runtime heap, TLS and least-privilege ingestion not verified.",
+    "Original research records are not distributed.",
+    "Browser screenshots are synthetic and not original conference evidence."
+  ]
+}

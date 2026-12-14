@@ -37,3 +37,7 @@ The initial CI verified migration, seed creation, dashboard access and a synthet
 Private CI run 49261897819 exercised actual Chromium and generated eight screenshots. Fixture: two sessions, 120 synthetic environmental readings, four light stimulus events, no biological voltage measurements. The first desktop screens showed data successfully; the mobile overflow and empty comparison screenshot triggered UI and test improvements. Re-run and review the revised screenshots before including them in public documentation.
 
 The revised desktop screenshots from run 49280642493 were reviewed. Comparison timed out before mobile capture; the elapsed-time defect has been corrected, with a stricter comparison test. Local chart libraries replace CDN scripts, and the next browser run checks that no non-loopback browser requests occur. Final screenshots require a successful integrated run and visual review.
+
+## Verified corrected demonstration
+
+Run 49286939715 passed the integrated Chromium browser verification. Eight screenshots were reviewed, including a rendered two-trial temperature comparison and a 390px mobile dashboard without page overflow. The browser rejected all non-loopback requests; no blocked requests or page errors occurred. All readings and names are synthetic. See docs/RELEASE-READINESS.md for the evidence links. Hardware and live ingestion remain unverified.
