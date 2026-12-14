@@ -15,4 +15,4 @@ The camera-ready manuscript acknowledges support from Universitas Amikom Purwoke
 
 ## Licensing boundary
 
-The maintainer confirmed permission to open-source the software on 2026-12-14 and subsequently explicitly approved MIT licensing of all retained contributor and institutional rights and the existing copyright wording and attribution. The MIT license retains Laravel-derived copyright credit and a collective project-contributor copyright line. See [owner acceptance](docs/OWNER-ACCEPTANCE.md). This records the owner's attestation, not an independent determination of legal ownership. The paper and actual experimental records are not distributed. The project remains private.
+The MIT license retains Laravel-derived copyright credit and a collective project-contributor copyright line. Third-party components retain their respective terms. The associated paper and original experimental records are not distributed. See LICENSE, THIRD_PARTY_NOTICES.md and CITATION.cff.

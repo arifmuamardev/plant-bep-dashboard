@@ -1,6 +1,6 @@
 # Verified synthetic screenshots
 
-These are the exact, unretouched PNGs from private CI run 49286939715 (artifact 16751293633, application commit `05571b6a0c16f74ce170be5f689d3d7cae05d8b4`). SHA-256, dimensions and sizes are pinned in [manifest.json](manifest.json); [receipt.json](receipt.json) is the original browser receipt.
+These are eight unretouched, reviewed screenshots of the synthetic Chromium demonstration, captured on 2026-12-14 during release verification. SHA-256, dimensions and sizes are pinned in [manifest.json](manifest.json); [receipt.json](receipt.json) is the original synthetic browser receipt.
 
 All names and sensor measurements are synthetic. No original experimental observations or biological voltage readings are shown. The browser ran against a disposable PostgreSQL database with external requests denied. Some interface labels retain historical Indonesian text.
 

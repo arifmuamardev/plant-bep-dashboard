@@ -1,9 +1,5 @@
 {
   "schema": 1,
-  "source_run": 49286939715,
-  "source_artifact": 16751293633,
-  "source_commit": "05571b6a0c16f74ce170be5f689d3d7cae05d8b4",
-  "archive_sha256": "45d5a1576db18356f6644c0c17877abc124fa18c5bdb16216f7b62eb0467650b",
   "review": "Eight actual Chromium screenshots reviewed; synthetic data only.",
   "screenshots": [
     {
@@ -76,5 +72,7 @@
     "path": "docs/screenshots/receipt.json",
     "bytes": 1463,
     "sha256": "abee5b0b6168ae055fd07bf18644b9e031c11130794e4b332df920bad31eef67"
-  }
+  },
+  "capture_date": "2026-12-14",
+  "provenance": "Verified synthetic Chromium demonstration; the PNG and receipt bytes are unchanged."
 }

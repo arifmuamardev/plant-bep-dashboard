@@ -19,18 +19,14 @@ Install the exact dependencies in [.github/workflows/hardware-demo-verification.
 
 Compilation is not a successful hardware, TLS, or ingestion test. No real device testing is claimed.
 
-## Verified compile receipt
+## LCD configuration
 
-GitHub Actions run 49261897819: generic ESP32 compilation passed. Program storage: 1,234,568 / 1,310,720 bytes (94%; 76,152 bytes spare). Static dynamic memory: 51,936 / 327,680 bytes (15%; runtime heap not measured). LiquidCrystal I2C 1.1.2 warned that its declared AVR architecture may be incompatible with ESP32. This is a compilation success with a compatibility warning, not real-device acceptance. Avoid adding firmware features without reviewing flash/partition capacity.
+Install `LiquidCrystal_PCF8574@2.3.0` through Arduino Library Manager. The sketch uses address 0x27, a 20x4 LCD, Wire bus on GPIO 21/22 and default PCF8574 mapping (RS=0, RW=1, EN=2, backlight=3, D4..D7=4..7). Initialization uses `lcd.begin(20, 4, Wire)` and `lcd.setBacklight(255)`. Verify actual backpack mapping, display geometry, backlight polarity and shared I2C operation on your device.
 
-## Source-only licensing boundary
+## Verified compilation baseline
 
-Exact installed library notices were collected in private workflow 49296281988. The ESP32 core upstream tag includes LGPL-2.1 text. Arduino's catalog reports an unknown license for LiquidCrystal I2C 1.1.2, and its inspected upstream source contains no clear license grant. Do not redistribute that library or compiled firmware until its rights are resolved or a verified replacement is adopted. The candidate distributes only the independently authored sketch and setup instructions. See ../THIRD_PARTY_NOTICES.md and evidence/RC-LICENSE-REVIEW-20261214.json.
+The generic ESP32 compile passed with the replacement library and exact installed BSD-3-Clause notice. Program storage: 1,234,636 / 1,310,720 bytes (76,084 bytes remaining); static RAM: 51,952 / 327,680 bytes (275,728 bytes remaining). Static allocation is not runtime heap usage. Flash headroom is limited. No physical hardware, TLS or ingestion acceptance is claimed.
 
-## LCD replacement — RC2
+## Licensing
 
-The library is installed separately through Arduino Library Manager as `LiquidCrystal_PCF8574@2.3.0`. The sketch retains the 0x27 I2C address, 20x4 display, existing Wire bus on GPIO 21/22, and default PCF8574 mapping (RS=0, RW=1, EN=2, backlight=3, D4..D7=4..7). Initialization uses `lcd.begin(20, 4, Wire)` and `lcd.setBacklight(255)`. The exact tagged BSD-3-Clause notice is preserved; upstream issue https://github.com/mathertel/LiquidCrystal_PCF8574/issues/4 records the 2019 reimplementation from scratch. The prior compile warning and license gap are historical, not an assertion that the replacement has been tested on real hardware. Verify display geometry, backpack wiring, backlight polarity, all four rows, and operation alongside the RTC and BH1750 on the real device. No binaries or installed libraries are shipped.
-
-## Final compile and license receipt — RC2
-
-[Run 49297775991](https://github.com/arifmuamardev/plant-bep-dashboard/actions/runs/49297775991) passed both jobs. Generic ESP32 compile uses 1,234,636 / 1,310,720 bytes of program storage (76,084 bytes spare; +68 bytes vs previous LCD library) and 51,952 / 327,680 bytes of static RAM (275,728 bytes remaining; +16 bytes). The prior AVR architecture warning was absent. Installed LiquidCrystal_PCF8574 2.3.0 license matched the reviewed BSD-3-Clause notice, and the retired LCD dependency was absent. All eight installed library notice files matched their inventory hashes; the ESP32 core lacks a root notice in the installed package, but its upstream tag provides LGPL-2.1 text. See [permanent firmware receipt](evidence/FINAL-FIRMWARE-20261214.json) and [compile summary](evidence/ESP32-COMPILE-20261214.txt). Static RAM allocation does not measure runtime heap. Physical LCD, sensor, TLS and RLS ingestion acceptance remain unverified. No compiled firmware is distributed.
+The sketch is distributed as source only. Libraries are installed separately. See [third-party notices](../THIRD_PARTY_NOTICES.md) and the [LCD library license](licenses/LiquidCrystal_PCF8574-2.3.0-LICENSE.txt). Do not infer permission to redistribute compiled firmware or libraries from this source-only review.

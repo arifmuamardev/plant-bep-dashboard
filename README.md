@@ -4,7 +4,7 @@
 
 Plant BEP Dashboard brings environmental sensor readings, plant and location metadata, experiment sessions and stimulus annotations into one research workspace. It is a maintained research-software edition of the system described in the ICTIIA 2026 publication.
 
-> v1.0.0 · Owner accepted; private and not published. Original experimental records, unpublished research protocols and deployment configuration are not distributed.
+> v1.0.0 · MIT-licensed source edition · Synthetic demonstration included. Original experimental records, unpublished research protocols and deployment configuration are not distributed.
 
 ## What you can do
 
@@ -98,4 +98,4 @@ The paper reports evaluation on 17,347 contextual sensor-log rows. Synthetic exa
 
 ## License and contribution
 
-MIT source-only release scope and attribution approved by the owner on 2026-12-14; public publication remains separately unauthorized. See [contributors and acknowledgments](CONTRIBUTORS.md), [changelog](CHANGELOG.md) and [private release candidate notes](docs/RELEASE-CANDIDATE.md). See [LICENSE](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md), [contributing](CONTRIBUTING.md), [security policy](SECURITY.md) and [release gates](docs/RELEASE-READINESS.md).
+Plant BEP Dashboard's original source code is licensed under MIT. Third-party dependencies retain their own licenses. See [LICENSE](LICENSE), [contributors and acknowledgments](CONTRIBUTORS.md), [third-party notices](THIRD_PARTY_NOTICES.md), [contributing](CONTRIBUTING.md), [security policy](SECURITY.md), [changelog](CHANGELOG.md) and [verification and limitations](docs/VERIFICATION.md).
