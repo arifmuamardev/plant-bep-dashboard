@@ -1,28 +1,23 @@
-# v1.0.0-rc.2 private release candidate
+# v1.0.0 — private source-release acceptance candidate
 
-Status: PRIVATE, NOT AUTHORIZED FOR PUBLICATION.
+Status: PREPARED FOR OWNER ACCEPTANCE; NOT PUBLISHED.
 
-Target: a source-only edition of the May 2026 ICTIIA research application. The exact paper evaluation commit is unverified. Do not distribute original datasets, unpublished protocols, compiled firmware, vendor directories or prebuilt frontend bundles.
+The candidate is an independent source-only edition of the May 2026 ICTIIA application. The exact paper evaluation commit remains unverified. The last runtime change is verified RC2 commit `1e25059deb1eaeb614beff0d38e584874372c9ba`. Final version metadata and evidence are prepared on its descendant; no runtime or locked dependency changes are included in this preparation.
 
 ## Verified baseline
 
-- Application and dependency verification: runs 49286939598 and 49287538316.
-- Firmware and browser run 49286939715: both jobs passed.
-- Synthetic screenshot artifact 16751293633: eight reviewed images; two sessions, 120 environmental records, four events, zero biological measurements; no external browser requests.
-- Publication audit run 49287144855: 13 reachable commits and 225 blobs; independent root, no detected blocking patterns. RC1 integrated audit 49297016153 passed with all eight screenshot hashes and receipt matching. Final PostgreSQL run 49297016169 passed all three jobs. Repeat the audit on RC2.
+| Gate | Evidence |
+|---|---|
+| PHP / frontend / dependency audits / PostgreSQL | [49297776112](https://github.com/arifmuamardev/plant-bep-dashboard/actions/runs/49297776112): all passed; 98 PHP tests, 335 assertions, 1 intended skip; 3 PostgreSQL tests, 41 assertions |
+| Firmware and Chromium | [49297775991](https://github.com/arifmuamardev/plant-bep-dashboard/actions/runs/49297775991): both passed |
+| LCD license | LiquidCrystal_PCF8574 2.3.0 exact installed BSD-3-Clause notice verified; old ambiguous library absent |
+| Firmware resource use | 1,234,636 / 1,310,720 program bytes; 51,952 / 327,680 static RAM bytes |
+| RC2 history audit | [49297776071](https://github.com/arifmuamardev/plant-bep-dashboard/actions/runs/49297776071): 18 reachable commits, 271 unique blobs, zero detected blocking patterns |
+| Screenshots | Eight exact reviewed PNGs and original passing receipt, pinned by manifest; repeated browser run passed |
+| Attribution / licensing | CONTRIBUTORS.md, LICENSE, CITATION.cff, THIRD_PARTY_NOTICES.md; exact source-only evidence with residual limitations |
 
-## Attribution and dependency evidence
+See [acceptance baseline](evidence/V1.0.0-ACCEPTANCE-BASELINE.json), [firmware receipt](evidence/FINAL-FIRMWARE-20261214.json), [release notes](RELEASE-NOTES-v1.0.0.md), and [owner acceptance](OWNER-ACCEPTANCE.md). The final metadata-commit audit and standard verification are required before acceptance. Evidence records the exact tested commits; it is not a complete privacy or legal certification.
 
-See CONTRIBUTORS.md, CITATION.cff, LICENSE and THIRD_PARTY_NOTICES.md. The owner has confirmed permission to open-source; precise rights-holder language and scope remain for final owner confirmation. Private workflow 49296281988 passed screenshot preservation, installed web/firmware notice collection and CFF validation. See [license review receipt](evidence/RC-LICENSE-REVIEW-20261214.json) for exact evidence and unresolved items. RC2 replaces the unclear-license LCD library with LiquidCrystal_PCF8574 2.3.0 (BSD-3-Clause); exact upstream license retained. The updated install/compile gate must pass. No firmware or dependency binary redistribution. Three development-only exact historical notice gaps remain documented.
+## Distribution and approval
 
-## Release boundary
-
-No visibility change, public tag, public release, deployment or OpenAI application. A private candidate is not a public release. The source sketch has compiled, but physical sensors, LCD, TLS and least-privilege ingestion remain unverified. Only publish after owner approval, a new bounded audit covering all retained refs and accepted screenshots, and completion or explicit documentation of residual limitations.
-
-## Preserved screenshots
-
-All eight exact PNGs and original browser receipt are preserved under [screenshots](screenshots/README.md). The candidate is versioned as 1.0.0-rc.2 in CFF and CHANGELOG; no published tag or release has been created.
-
-## Draft final release
-
-See [v1.0.0 draft release notes](RELEASE-NOTES-v1.0.0.md) and [owner acceptance gates](OWNER-ACCEPTANCE.md). This is a release candidate, not a tagged release. The final tag/version metadata and any visibility change require a separately approved publication decision.
+Source only. No original sensor records, private protocols, deployment configuration, vendor code, compiled firmware, prebuilt bundles, or publisher PDF. Physical LCD and sensors, runtime heap, TLS and least-privilege ingestion remain unverified. Three dev-only exact historical notice gaps remain documented. The owner previously reported permission secured; final scope and copyright wording, manual disclosure/credential review, and acceptance of the limitations are still required. No tag, release, visibility change, production deployment or Codex application has been performed.

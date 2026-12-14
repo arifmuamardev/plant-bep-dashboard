@@ -4,7 +4,7 @@
 
 Plant BEP Dashboard brings environmental sensor readings, plant and location metadata, experiment sessions and stimulus annotations into one research workspace. It is a maintained research-software edition of the system described in the ICTIIA 2026 publication.
 
-> v1.0.0-rc.2 · Private source release candidate: not yet published. Original experimental records, unpublished research protocols and deployment configuration are not distributed.
+> v1.0.0 · Prepared for owner acceptance; private and not published. Original experimental records, unpublished research protocols and deployment configuration are not distributed.
 
 ## What you can do
 

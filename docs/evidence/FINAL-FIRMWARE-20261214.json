@@ -1,0 +1,58 @@
+{
+  "status": "PASS_SOURCE_COMPILE_AND_LCD_LICENSE",
+  "verified_commit": "1e25059deb1eaeb614beff0d38e584874372c9ba",
+  "workflow_run": 49297775991,
+  "job": 151681652758,
+  "board": "esp32:esp32:esp32",
+  "arduino_cli": "1.6.0",
+  "esp32_core": "3.3.13",
+  "lcd": {
+    "package": "LiquidCrystal_PCF8574",
+    "version": "2.3.0",
+    "license": "BSD-3-Clause",
+    "architecture": "*",
+    "old_library_installed": false,
+    "installed_license_matches_reviewed_upstream": true,
+    "installed_notice_sha256": "79e10f4707904aa2337e66a420088e241c62b25e13b5c6c7042ca1d24e51e6ce",
+    "address": "0x27",
+    "columns": 20,
+    "rows": 4
+  },
+  "program_storage": {
+    "used_bytes": 1234636,
+    "max_bytes": 1310720,
+    "remaining_bytes": 76084,
+    "previous_used_bytes": 1234568,
+    "delta_bytes": 68
+  },
+  "static_ram": {
+    "used_bytes": 51952,
+    "max_bytes": 327680,
+    "remaining_bytes": 275728,
+    "previous_used_bytes": 51936,
+    "delta_bytes": 16
+  },
+  "compile_artifact": {
+    "id": 16756756255,
+    "zip_sha256": "a0e7fdc3574d7eec82b67d5f7a28f2aaa82cd20d2c70ade8dc3656aeeed6a620",
+    "log_sha256": "0bb36c5a672a0c5dc1fcd10f28d89eb5e039ac47207c0e6ebbd55ba3a892d4b1"
+  },
+  "license_artifact": {
+    "id": 16755708951,
+    "zip_sha256": "db373f19486431ed03cc7f1c7899c455a9f511a1d3dc813f5e5fa66ba0e956de",
+    "inventory_sha256": "725485cfbd5d0957aa9db6429a62ce26c8b2d05f4601170ee841b60b388c1803",
+    "entries": 9,
+    "installed_notice_files": 8,
+    "hash_mismatches": 0,
+    "missing_root_notice": [
+      "esp32 Arduino core"
+    ],
+    "core_upstream_license": "https://github.com/espressif/arduino-esp32/blob/3.3.13/LICENSE.md"
+  },
+  "limitations": [
+    "Generic ESP32 compilation only; no physical device flashed or tested.",
+    "Static allocation is not runtime heap usage.",
+    "No live TLS, least-privilege ingestion or biological measurement verification.",
+    "No bundled dependency or firmware binary distribution authorized."
+  ]
+}

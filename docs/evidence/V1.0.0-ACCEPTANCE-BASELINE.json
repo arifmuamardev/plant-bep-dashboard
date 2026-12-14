@@ -1,0 +1,48 @@
+{
+  "status": "PREPARED_FOR_OWNER_ACCEPTANCE_NOT_PUBLISHED",
+  "target_version": "1.0.0",
+  "verified_application_commit": "1e25059deb1eaeb614beff0d38e584874372c9ba",
+  "verification": {
+    "release": {
+      "run": 49297776112,
+      "php_tests_passed": 98,
+      "php_tests_skipped": 1,
+      "php_assertions": 335,
+      "postgres_tests_passed": 3,
+      "postgres_assertions": 41,
+      "all_jobs_passed": true
+    },
+    "firmware_browser": {
+      "run": 49297775991,
+      "all_jobs_passed": true,
+      "browser_artifact": 16757700091,
+      "synthetic_environmental_records": 120,
+      "sessions": 2,
+      "stimulus_events": 4,
+      "biological_measurements": 0,
+      "page_errors": 0,
+      "http_5xx": 0,
+      "blocked_nonlocal_requests": 0
+    },
+    "audit": {
+      "run": 49297776071,
+      "reachable_commits": 18,
+      "unique_blobs": 271,
+      "blocking_findings": 0,
+      "unexpected_binaries": 0,
+      "approved_screenshots": 8,
+      "receipt_matches": true,
+      "scope": "RC2 fetched reachable history; repeat on final metadata commit"
+    }
+  },
+  "owner_acceptance": {
+    "reported_permission_secured": true,
+    "reported_date": "2026-12-14",
+    "final_mit_scope_and_copyright_wording": "PENDING",
+    "manual_confidentiality_and_credential_review": "PENDING",
+    "accept_source_only_and_unverified_hardware_limitations": "PENDING",
+    "public_visibility_authorization": "NOT_GRANTED"
+  },
+  "distribution": "source-only; no original experimental records or installed dependencies, compiled firmware or prebuilt bundles",
+  "publication": "PRIVATE; no tag or GitHub release created"
+}

@@ -1,0 +1,8 @@
+Verified RC2 source commit: 1e25059deb1eaeb614beff0d38e584874372c9ba
+GitHub Actions run 49297775991, job 151681652758
+
+Sketch uses 1234636 bytes (94%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 51952 bytes (15%) of dynamic memory, leaving 275728 bytes for local variables. Maximum is 327680 bytes.
+
+Original compile artifact log SHA-256: 0bb36c5a672a0c5dc1fcd10f28d89eb5e039ac47207c0e6ebbd55ba3a892d4b1
+No physical board flashed or tested.

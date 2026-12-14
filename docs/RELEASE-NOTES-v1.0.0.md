@@ -1,4 +1,4 @@
-# Plant BEP Dashboard v1.0.0 — DRAFT, NOT PUBLISHED
+# Plant BEP Dashboard v1.0.0 — PREPARED FOR ACCEPTANCE, NOT PUBLISHED
 
 Initial independent source-only research software edition associated with ICTIIA 2026. The platform provides environmental telemetry, plant and experiment metadata, stimulus annotation, session comparison, export and evaluation, with an isolated synthetic demonstration. It complements an external bioelectric signal recorder; it does not measure or classify plant voltage itself.
 
@@ -18,4 +18,8 @@ Associated paper: A. M. Wahid and H. Nambo, ICTIIA 2026, DOI https://doi.org/10.
 
 Source and generic ESP32 compilation tests do not establish real hardware compatibility, TLS/RLS ingestion acceptance, or production multi-tenant security. Some labels retain Indonesian text. See docs/FIRMWARE.md, THIRD_PARTY_NOTICES.md, and docs/OWNER-ACCEPTANCE.md.
 
-This draft must not be treated as a published release. Final candidate CI, owner acceptance and explicit visibility authorization are required before version/tag publication.
+This document must not be treated as a published release. Final metadata-commit CI, owner acceptance and explicit visibility authorization are required before tag/release publication.
+
+## Verification evidence
+
+RC2 passed application, dependency, PostgreSQL, browser, ESP32 compilation and bounded Git audit checks. The replacement LCD license matched the reviewed BSD-3-Clause text. The firmware uses 94.2% of the selected program storage partition. See [verified baseline](evidence/V1.0.0-ACCEPTANCE-BASELINE.json) and [firmware receipt](evidence/FINAL-FIRMWARE-20261214.json).

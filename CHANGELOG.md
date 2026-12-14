@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0 — Prepared for owner acceptance (2026-12-14; not published)
+
+- Final source-only version metadata and release notes prepared from verified RC2.
+- All RC2 application, PostgreSQL, security audit, browser, installed LCD license, ESP32 compilation and bounded publication audit jobs passed.
+- Record final firmware memory consumption and artifact checksums. Preserve the exact previously reviewed eight synthetic screenshots and their receipt.
+- Owner acceptance, final metadata-commit checks and explicit authorization to publish remain required. No tag or release created.
+
 ## 1.0.0-rc.2 — Private source release candidate (2026-12-14)
 
 - Replace the unclear-license LiquidCrystal I2C 1.1.2 dependency with pinned LiquidCrystal_PCF8574 2.3.0 (BSD-3-Clause), preserving the display configuration and checking its exact installed license in CI.

@@ -16,8 +16,17 @@ Approve source-only distribution: original application and sketch, locked manife
 
 ## Technical scope
 
-CI and bounded confidentiality audit must pass on the final candidate. Confirm manually that retained source/history and screenshots can be disclosed, and that obsolete historical deployment/device credentials have been reviewed and rotated/revoked where appropriate. No claim of original experiment reproduction or security certification. Generic ESP32 build only, no physical hardware, LCD, TLS, RLS or runtime heap verification. Explicitly accept these as documented limitations for a source-only release; defer real-device/binary releases until tested.
+All RC2 checks passed; final metadata-commit CI and bounded audit must also pass. See evidence/V1.0.0-ACCEPTANCE-BASELINE.json and evidence/FINAL-FIRMWARE-20261214.json. Confirm manually that retained source/history and screenshots can be disclosed, and that obsolete historical deployment/device credentials have been reviewed and rotated/revoked where appropriate. No claim of original experiment reproduction or security certification. Generic ESP32 build only, no physical hardware, LCD, TLS, RLS or runtime heap verification. Explicitly accept these as documented limitations for a source-only release; defer real-device/binary releases until tested.
 
 ## Publication decision
 
-The repository stays private. Owner approval of this checklist and explicit authorization to change visibility are distinct. Prepare a final versioned commit and release only after approval. Do not claim external adoption or apply for Codex for Open Source until a genuine public release exists.
+The repository stays private. Owner approval of this checklist and explicit authorization to change visibility are distinct. The v1.0.0 metadata and evidence are prepared privately. No final tag, GitHub release or visibility change before explicit authorization. Do not claim external adoption or apply for Codex for Open Source until a genuine public release exists.
+
+## Owner response requested (not yet accepted)
+
+- [ ] Confirm the secured permission includes MIT release of all retained contributor and institutional rights; approve the existing copyright lines and attribution.
+- [ ] Confirm manual disclosure/confidentiality and historical credential review (including revocation/rotation where needed).
+- [ ] Approve source-only scope and explicitly accept the documented physical hardware, TLS/RLS and binary-licensing limitations.
+- [ ] Separately authorize public visibility and a v1.0.0 release, when desired.
+
+Until then: keep private, no tag or release. No response is inferred from a technical CI pass.

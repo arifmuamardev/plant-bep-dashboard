@@ -11,20 +11,20 @@ Derived from the May 2026 implementation associated with ICTIIA 2026 (DOI 10.110
 - Historical TF6S source-only audit: 183 files, zero blocking regex findings and 37 review findings. The reported findings were triaged; residual location/protocol fixtures generalized, weather made opt-in, and service URLs retained for optional integrations and mocks. Re-audit the modified tree.
 - Draft MIT license, citation metadata, third-party notices, security and contribution guidance staged for owner review.
 
-## Remaining gates
+## Current gate summary — v1.0.0 owner acceptance
 
-- [x] Verified independent source import: 187 files, two independent commits, no historical research Git ancestry; revised source audit found zero blocking regex patterns and nine expected external-service references.
-- [ ] Repeat scan and manual confidentiality review on final release tree, branches and history.
-- [ ] Verify exact dependency license text/notices and firmware library identities; confirm project copyright and contributor/institutional acknowledgments.
-- [x] Baseline CI: PHP lint, frontend build, 97 PHP tests / 302 assertions (one PostgreSQL-only skip); isolated PostgreSQL migration and 2 installation/evaluation tests / 16 assertions.
-- [x] Dependency remediation branch: strict Composer and npm advisory audits reported zero vulnerabilities; Vite 8 build and the same PHP tests passed. Verified locks imported without the temporary write-enabled workflow.
-- [x] Integrated main CI run 49261070039: all three jobs passed, including PostgreSQL 17 and strict dependency advisory checks.
-- [ ] Verify interactive administrator provisioning, browser/security acceptance, and final dependency notices.
-- [ ] Firmware compilation and isolated Chromium screenshot workflow configured; await actual results. Verify TLS and least-privilege ingestion access using a disposable project; never connect tests to production.
-- [ ] Replace historical static CDN chart scripts with audited local dependencies before claiming fully offline operation.
-- [ ] Verify historical credential rotation/revocation where appropriate outside this release.
-- [ ] Finalize documentation, demonstration and release metadata. Make public only after owner review and acceptance.
-- [ ] Publish a versioned release and apply for Codex for Open Source using verified evidence, without unsupported adoption claims.
+- [x] Independent source import and reachable-history checks; no original research Git ancestry or detected blocking patterns.
+- [x] Application, dependency audit, PostgreSQL, interactive administrator provisioning and synthetic Chromium acceptance on RC2 (49297776112, 49297775991).
+- [x] Local chart libraries and denial of non-loopback browser requests; preserve eight exact reviewed screenshots and original receipt.
+- [x] Replace ambiguous LCD dependency and verify exact installed BSD-3-Clause license, compile result and resource use.
+- [x] Document contribution history, institutional acknowledgment and source-only dependency license review; unresolved development-only notice gaps and binary-distribution restrictions explicitly recorded.
+- [x] Prepare final v1.0.0 version metadata, draft notes and evidence for owner acceptance.
+- [ ] Final metadata-commit audit and verification: see current GitHub Actions status.
+- [ ] Owner confirms MIT scope, collective copyright wording, disclosure/manual confidentiality review and historical credential review.
+- [ ] Owner accepts source-only scope and documented hardware/TLS/ingestion limitations.
+- [ ] Explicitly authorize publication; only then create the final release and change visibility as requested. No application to Codex for Open Source before a genuine public release.
+
+Historical milestone notes below are retained for traceability and do not override this current summary.
 
 ## Firmware and browser verification — run 49261897819
 
@@ -59,3 +59,7 @@ Workflow 49296281988 passed all three jobs. The eight approved screenshot bytes 
 ## RC2 final source-only preparation
 
 Run 49297016169 completed all three jobs successfully, including PostgreSQL installation and evaluation. Replace the ambiguous LCD dependency with the exact BSD-3-Clause LiquidCrystal_PCF8574 2.3.0 release. Preserve the 0x27 / 20x4 display and existing Wire bus; check the installed license bytes and absence of the former dependency in CI. Add regression coverage for interactive administrator provisioning and reject noninteractive or invalid input. The remaining gates are summarized in docs/OWNER-ACCEPTANCE.md; draft final release notes do not authorize publication. Re-run CI and the bounded audit before pinning RC2.
+
+## Final RC2 evidence and v1.0.0 preparation
+
+All RC2 verification jobs passed, including 98 PHP tests (335 assertions), 3 PostgreSQL tests (41 assertions), installed replacement LCD license, firmware compile, browser and bounded publication audit. The audit scanned 18 reachable commits and 271 unique blobs without detected blockers. The compile and installed notice artifacts were independently checked; see [final firmware receipt](evidence/FINAL-FIRMWARE-20261214.json) and [acceptance baseline](evidence/V1.0.0-ACCEPTANCE-BASELINE.json). Final version metadata and documents are prepared without changing runtime code. Repeat verification on this metadata commit. No public release or tag, no production deployment, and no owner acceptance is inferred.
