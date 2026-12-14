@@ -1,0 +1,77 @@
+name: Resolve local chart dependency
+on:
+  push:
+    branches: [oss/local-chart-assets]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resolve:
+    if: github.ref == 'refs/heads/oss/local-chart-assets'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Add exact annotation package to audited lockfile
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-fund --no-audit --save-exact chartjs-plugin-annotation@3.1.0
+          npm audit --package-lock-only --audit-level=low
+          npm ci --no-fund --no-audit
+          npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-chart-lockfiles
+          path: |
+            package.json
+            package-lock.json
+          if-no-files-found: error
+          retention-days: 3
+  save:
+    needs: resolve
+    if: github.ref == 'refs/heads/oss/local-chart-assets'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: local-chart-lockfiles
+          path: ${{ runner.temp }}/chart-lockfiles
+      - name: Save verified package files on isolated branch
+        env:
+          PROPOSAL_DIR: ${{ runner.temp }}/chart-lockfiles
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git ls-remote origin refs/heads/oss/local-chart-assets | cut -f1)" = "$EXPECTED_HEAD"
+          python3 - <<'PY'
+          import json, pathlib, os, shutil
+          src = pathlib.Path(os.environ["PROPOSAL_DIR"])
+          names = {"package.json", "package-lock.json"}
+          assert {p.name for p in src.iterdir()} == names
+          for name in sorted(names):
+              p = src / name
+              assert p.is_file() and not p.is_symlink() and p.stat().st_size < 5_000_000
+              data = json.loads(p.read_text())
+              if name == "package.json":
+                  assert data["dependencies"]["chartjs-plugin-annotation"] == "3.1.0"
+              else:
+                  assert data["packages"]["node_modules/chartjs-plugin-annotation"]["version"] == "3.1.0"
+              shutil.copyfile(p, pathlib.Path(name))
+          PY
+          git add -- package.json package-lock.json
+          git diff --cached --stat
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "build: lock locally bundled annotation plugin after security and build checks"
+          git push origin HEAD:refs/heads/oss/local-chart-assets
