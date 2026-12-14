@@ -28,7 +28,7 @@ flowchart LR
     F[Synthetic demo] --> B
 ```
 
-Laravel 12, PostgreSQL, Blade, Tailwind CSS, Chart.js and ESP32 firmware. Real-time WebSocket updates and external services are optional.
+Laravel 12, PostgreSQL, Blade, Tailwind CSS, locally bundled Chart.js and annotation plugin, and ESP32 firmware. Real-time WebSocket updates and external services are optional.
 
 ## Local installation
 

@@ -35,3 +35,5 @@ The initial CI verified migration, seed creation, dashboard access and a synthet
 ## Browser evidence
 
 Private CI run 49261897819 exercised actual Chromium and generated eight screenshots. Fixture: two sessions, 120 synthetic environmental readings, four light stimulus events, no biological voltage measurements. The first desktop screens showed data successfully; the mobile overflow and empty comparison screenshot triggered UI and test improvements. Re-run and review the revised screenshots before including them in public documentation.
+
+The revised desktop screenshots from run 49280642493 were reviewed. Comparison timed out before mobile capture; the elapsed-time defect has been corrected, with a stricter comparison test. Local chart libraries replace CDN scripts, and the next browser run checks that no non-loopback browser requests occur. Final screenshots require a successful integrated run and visual review.

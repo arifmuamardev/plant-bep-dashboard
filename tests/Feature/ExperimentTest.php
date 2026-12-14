@@ -628,6 +628,9 @@ class ExperimentTest extends TestCase
 
     public function test_user_can_query_comparison_data_api(): void
     {
+        // Freeze the clock so expected elapsed offsets are exact.
+        $this->travelTo(now()->startOfMinute());
+
         // Create another plant for the second experiment
         $plant2 = Plant::create([
             'species' => 'Plantae Dos',
@@ -698,6 +701,16 @@ class ExperimentTest extends TestCase
                 ]
             ]
         ]);
+        $experiments = collect($response->json('experiments'))->keyBy('id');
+        foreach ([$exp1, $exp2] as $experiment) {
+            $row = $experiments->get($experiment->id);
+            $this->assertSame(3600, $row['duration_seconds']);
+            $this->assertCount(1, $row['logs']);
+            $this->assertSame(1800, $row['logs'][0]['elapsed_seconds']);
+        }
+        $this->assertEquals(22.5, $experiments->get($exp1->id)['logs'][0]['temperature']);
+        $this->assertEquals(24.5, $experiments->get($exp2->id)['logs'][0]['temperature']);
+        $this->travelBack();
     }
 
     public function test_comparison_data_api_validations(): void

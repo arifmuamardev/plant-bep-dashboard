@@ -6,15 +6,11 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright, expect
 
 BASE = "http://127.0.0.1:8000"
-STATIC = {
-    "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js",
-    "https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js",
-}
 output = pathlib.Path(os.environ["BEP_BROWSER_OUTPUT"])
 output.mkdir(parents=True, exist_ok=True)
 fixture = json.loads(pathlib.Path(os.environ["BEP_BROWSER_FIXTURE_FILE"]).read_text())
 sessions = fixture["sessions"]
-errors, failures, blocked, static_requests = [], [], [], []
+errors, failures, blocked = [], [], []
 checks = []
 
 with sync_playwright() as p:
@@ -26,9 +22,6 @@ with sync_playwright() as p:
         url = route.request.url
         parsed = urlparse(url)
         if parsed.scheme == "http" and parsed.netloc == "127.0.0.1:8000":
-            route.continue_()
-        elif url in STATIC and route.request.resource_type == "script" and route.request.method == "GET":
-            static_requests.append(url)
             route.continue_()
         else:
             # Never send application data to another origin. No research APIs are permitted.
@@ -99,7 +92,19 @@ with sync_playwright() as p:
     visit("/experiments/compare")
     for session in sessions:
         page.locator(f'#exp-list input[type="checkbox"][value="{session["id"]}"]').check()
-    page.wait_for_function("window.Chart && Chart.getChart('compareChart')?.data.datasets.length >= 2 && Chart.getChart('compareChart').data.datasets.every(d => d.data.length > 0)")
+    comparison = context.request.get(BASE + "/api/experiments/compare-data?" + "&".join(f'ids[]={session["id"]}' for session in sessions))
+    assert comparison.ok, "Comparison API failed"
+    trials = comparison.json()["experiments"]
+    assert len(trials) == 2
+    for trial in trials:
+        assert trial["duration_seconds"] == 3600
+        assert [row["elapsed_seconds"] for row in trial["logs"]] == list(range(0, 3600, 60))
+    try:
+        page.wait_for_function("window.Chart && Chart.getChart('compareChart')?.data.datasets.length === 2 && Chart.getChart('compareChart').data.datasets.every(d => d.data.filter(Number.isFinite).length === 60)")
+    except Exception:
+        capture("07-comparison-failure")
+        print(json.dumps({"page_errors": errors, "http_5xx": failures, "blocked_requests": blocked}))
+        raise
     expect(page.locator("#chart-card")).to_be_visible()
     page.wait_for_timeout(500)
     capture("07-comparison")
@@ -134,11 +139,11 @@ receipt = {
     "page_errors": errors,
     "http_5xx": failures,
     "blocked_nonallowlisted_requests": blocked,
-    "allowed_static_cdn_assets": sorted(set(static_requests)),
+    "external_network_policy": "deny all non-loopback browser requests",
     "screenshots": sorted(x.name for x in output.glob("*.png")),
     "limitations": [
         "Synthetic data only; no biological signals or production services.",
-        "Two historical static CDN chart assets allowed; offline bundling remains a release task.",
+        "All browser requests must target the local application; static chart assets are bundled.",
         "Mobile screenshots require manual review; no hardware or live deployment validation."
     ]
 }

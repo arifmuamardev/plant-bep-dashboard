@@ -626,7 +626,7 @@ class ExperimentController extends Controller
         foreach ($experiments as $experiment) {
             $startTime = \Illuminate\Support\Carbon::parse($experiment->start_time);
             $endTime = \Illuminate\Support\Carbon::parse($experiment->end_time);
-            $durationSeconds = $endTime->diffInSeconds($startTime);
+            $durationSeconds = (int) $startTime->diffInSeconds($endTime);
 
             $logs = SensorLog::whereBetween('logged_at', [
                     $experiment->start_time,
@@ -639,10 +639,10 @@ class ExperimentController extends Controller
             $formattedLogs = $logs->map(function ($log) use ($startTime) {
                 $logTime = \Illuminate\Support\Carbon::parse($log->logged_at);
                 return [
-                    'elapsed_seconds' => $logTime->diffInSeconds($startTime),
-                    'temperature' => (float) $log->temperature,
-                    'humidity' => (float) $log->humidity,
-                    'light_lux' => (float) $log->light_lux,
+                    'elapsed_seconds' => (int) $startTime->diffInSeconds($logTime),
+                    'temperature' => $log->temperature !== null ? (float) $log->temperature : null,
+                    'humidity' => $log->humidity !== null ? (float) $log->humidity : null,
+                    'light_lux' => $log->light_lux !== null ? (float) $log->light_lux : null,
                     'ch1_val' => $log->ch1_val !== null ? (float) $log->ch1_val : null,
                     'ch2_val' => $log->ch2_val !== null ? (float) $log->ch2_val : null,
                     'ch3_val' => $log->ch3_val !== null ? (float) $log->ch3_val : null,
