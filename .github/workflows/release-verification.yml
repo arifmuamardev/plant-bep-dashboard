@@ -1,0 +1,127 @@
+name: Release verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  application:
+    name: PHP tests and frontend build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, dom, curl, sqlite3, pdo_sqlite, pdo_pgsql
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lint PHP source
+        run: find app bootstrap config database routes tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Install locked dependencies
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci --no-audit --no-fund
+      - name: Prepare isolated testing environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+      - name: Build frontend
+        run: npm run build
+      - name: Run PHPUnit
+        env:
+          APP_ENV: testing
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ':memory:'
+          DB_URL: ''
+          BEP_WEATHER_ENABLED: 'false'
+          BEP_COPILOT_ENABLED: 'false'
+        run: php artisan test
+  postgres:
+    name: Isolated PostgreSQL installation and evaluation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: plant_bep_ci
+          POSTGRES_USER: plant_bep_ci
+          POSTGRES_PASSWORD: disposable-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U plant_bep_ci -d plant_bep_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: '5432'
+      DB_DATABASE: plant_bep_ci
+      DB_USERNAME: plant_bep_ci
+      DB_PASSWORD: disposable-ci-only
+      DB_URL: ''
+      DB_SSLMODE: disable
+      BEP_WEATHER_ENABLED: 'false'
+      BEP_COPILOT_ENABLED: 'false'
+      CI_EXPECT_PGSQL: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, dom, curl, pdo_pgsql
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install and build
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci --no-audit --no-fund
+          cp .env.example .env
+          php artisan key:generate --force
+          npm run build
+      - name: Verify fresh isolated PostgreSQL migration
+        run: |
+          php artisan migrate --force
+          php artisan migrate:status
+      - name: Verify installation, synthetic fixtures and evaluation
+        run: php artisan test --filter=ReleaseInstallationTest
+  dependency-audit:
+    name: Dependency advisory checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Composer lock and advisory check
+        run: |
+          composer validate --no-check-publish
+          composer audit --locked --no-interaction
+      - name: npm lockfile advisory check
+        if: always()
+        run: npm audit --package-lock-only --audit-level=high
