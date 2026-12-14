@@ -19,9 +19,9 @@ Derived from the May 2026 implementation associated with ICTIIA 2026 (DOI 10.110
 - [x] Replace ambiguous LCD dependency and verify exact installed BSD-3-Clause license, compile result and resource use.
 - [x] Document contribution history, institutional acknowledgment and source-only dependency license review; unresolved development-only notice gaps and binary-distribution restrictions explicitly recorded.
 - [x] Prepare final v1.0.0 version metadata, draft notes and evidence for owner acceptance.
-- [ ] Final metadata-commit audit and verification: see current GitHub Actions status.
-- [ ] Owner confirms MIT scope, collective copyright wording, disclosure/manual confidentiality review and historical credential review.
-- [ ] Owner accepts source-only scope and documented hardware/TLS/ingestion limitations.
+- [x] Final metadata-commit audit and verification passed (49299236967, 49299236969), including PostgreSQL 3 tests / 41 assertions.
+- [x] Owner confirms MIT scope, collective copyright wording, disclosure/manual confidentiality review and historical credential review (owner attestation, 2026-12-14).
+- [x] Owner accepts source-only scope and documented hardware/TLS/ingestion limitations.
 - [ ] Explicitly authorize publication; only then create the final release and change visibility as requested. No application to Codex for Open Source before a genuine public release.
 
 Historical milestone notes below are retained for traceability and do not override this current summary.
@@ -63,3 +63,7 @@ Run 49297016169 completed all three jobs successfully, including PostgreSQL inst
 ## Final RC2 evidence and v1.0.0 preparation
 
 All RC2 verification jobs passed, including 98 PHP tests (335 assertions), 3 PostgreSQL tests (41 assertions), installed replacement LCD license, firmware compile, browser and bounded publication audit. The audit scanned 18 reachable commits and 271 unique blobs without detected blockers. The compile and installed notice artifacts were independently checked; see [final firmware receipt](evidence/FINAL-FIRMWARE-20261214.json) and [acceptance baseline](evidence/V1.0.0-ACCEPTANCE-BASELINE.json). Final version metadata and documents are prepared without changing runtime code. Repeat verification on this metadata commit. No public release or tag, no production deployment, and no owner acceptance is inferred.
+
+## Owner acceptance recorded — 2026-12-14
+
+Final version commit `a0a37e35fd49218279cc99b1443453045995caae` passed release workflow 49299236967 and bounded publication audit 49299236969. All four owner confirmations recorded in [OWNER-ACCEPTANCE.md](OWNER-ACCEPTANCE.md) and [owner acceptance receipt](evidence/OWNER-ACCEPTANCE-20261214.json). No runtime or dependency changes are included in this acceptance record. The accepted release branch remains pinned to the tested commit. Public publication is explicitly not authorized; the repository must remain private. Historical notes above describe earlier states, not outstanding technical blockers.

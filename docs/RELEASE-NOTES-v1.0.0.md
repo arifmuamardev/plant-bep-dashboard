@@ -1,10 +1,10 @@
-# Plant BEP Dashboard v1.0.0 — PREPARED FOR ACCEPTANCE, NOT PUBLISHED
+# Plant BEP Dashboard v1.0.0 — OWNER ACCEPTED, NOT PUBLISHED
 
 Initial independent source-only research software edition associated with ICTIIA 2026. The platform provides environmental telemetry, plant and experiment metadata, stimulus annotation, session comparison, export and evaluation, with an isolated synthetic demonstration. It complements an external bioelectric signal recorder; it does not measure or classify plant voltage itself.
 
 ## Included
 
-Laravel 12 / PostgreSQL application, locally bundled chart dependencies, ESP32 chamber-monitoring sketch, setup and test instructions, synthetic examples, reviewed screenshots and provenance, attribution and MIT licensing materials (final owner confirmation required). Upgraded dependencies and opt-in external services. The replacement LCD dependency is LiquidCrystal_PCF8574 2.3.0 (BSD-3-Clause), independently installed.
+Laravel 12 / PostgreSQL application, locally bundled chart dependencies, ESP32 chamber-monitoring sketch, setup and test instructions, synthetic examples, reviewed screenshots and provenance, attribution and MIT licensing materials (owner approved). Upgraded dependencies and opt-in external services. The replacement LCD dependency is LiquidCrystal_PCF8574 2.3.0 (BSD-3-Clause), independently installed.
 
 ## Not included
 
@@ -18,7 +18,7 @@ Associated paper: A. M. Wahid and H. Nambo, ICTIIA 2026, DOI https://doi.org/10.
 
 Source and generic ESP32 compilation tests do not establish real hardware compatibility, TLS/RLS ingestion acceptance, or production multi-tenant security. Some labels retain Indonesian text. See docs/FIRMWARE.md, THIRD_PARTY_NOTICES.md, and docs/OWNER-ACCEPTANCE.md.
 
-This document must not be treated as a published release. Final metadata-commit CI, owner acceptance and explicit visibility authorization are required before tag/release publication.
+This document must not be treated as a published release. Final metadata-commit CI and all four owner acceptance requirements have passed or been approved. Explicit visibility and publication authorization remain required before tag/release publication. See [owner acceptance](OWNER-ACCEPTANCE.md).
 
 ## Verification evidence
 

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "status": "OWNER_ACCEPTED_PRIVATE_NOT_PUBLISHED",
+  "date": "2026-12-14",
+  "attested_by": "Arif Mu'amar Wahid",
+  "attestation_source": "Explicit owner confirmation in ChatGPT conversation; recorded on owner's request.",
+  "attestation_verbatim": "I approve all four owner acceptance requirements for Plant BEP Dashboard v1.0.0. Record my acceptance in the repository and verify the final PostgreSQL workflow. Keep the repository private.",
+  "accepted_version": "1.0.0",
+  "accepted_commit": "a0a37e35fd49218279cc99b1443453045995caae",
+  "accepted_tree": "5619796a86b7c499336b5a46d3cfd1849c87585d",
+  "release_branch": "release/v1.0.0",
+  "requirements": [
+    {
+      "id": "MIT_SCOPE",
+      "approved": true,
+      "text": "Confirm that the secured permission covers MIT licensing of all retained contributor and institutional rights."
+    },
+    {
+      "id": "COPYRIGHT_ATTRIBUTION",
+      "approved": true,
+      "text": "Approve the existing copyright wording and contributor attribution."
+    },
+    {
+      "id": "CONFIDENTIALITY_CREDENTIALS",
+      "approved": true,
+      "text": "Confirm that confidential material and obsolete deployment credentials have been reviewed."
+    },
+    {
+      "id": "SOURCE_ONLY_LIMITATIONS",
+      "approved": true,
+      "text": "Accept source-only distribution, with physical hardware and secure ingestion explicitly unverified."
+    }
+  ],
+  "copyright": [
+    "Copyright (c) 2026 Plant BEP Dashboard contributors",
+    "Copyright (c) Taylor Otwell (Laravel-derived portions)"
+  ],
+  "final_verification": {
+    "commit": "a0a37e35fd49218279cc99b1443453045995caae",
+    "release_workflow": {
+      "run": 49299236967,
+      "status": "success",
+      "php": {
+        "job": 151686790721,
+        "passed": 98,
+        "skipped": 1,
+        "assertions": 335,
+        "frontend_build": "success"
+      },
+      "postgres": {
+        "job": 151686790302,
+        "passed": 3,
+        "assertions": 41,
+        "interactive_administrator_provisioning": "success"
+      },
+      "dependency_audit": {
+        "job": 151686790942,
+        "composer_advisories": 0,
+        "npm_vulnerabilities": 0
+      }
+    },
+    "publication_audit": {
+      "run": 49299236969,
+      "job": 151686790150,
+      "status": "success",
+      "reachable_commits": 19,
+      "unique_blobs": 283,
+      "blocking_findings": 0,
+      "unexpected_binaries": 0,
+      "screenshot_hash_mismatches": 0,
+      "reviewed_receipt_match": true
+    },
+    "firmware_browser_baseline": {
+      "commit": "1e25059deb1eaeb614beff0d38e584874372c9ba",
+      "run": 49297775991,
+      "status": "success"
+    }
+  },
+  "limitations": [
+    "Owner attestation records approval and reported review; it does not independently establish legal title or prove credential rotation.",
+    "Physical hardware, runtime heap, live TLS/RLS and least-privilege ingestion remain unverified.",
+    "Source-only scope; unresolved dev-only notice gaps and binary-distribution restrictions remain documented.",
+    "Bounded source and reachable-history audit is not a comprehensive privacy or security certification."
+  ],
+  "visibility": "PRIVATE_REQUIRED",
+  "public_visibility_authorized": false,
+  "tag_authorized": false,
+  "release_authorized": false
+}

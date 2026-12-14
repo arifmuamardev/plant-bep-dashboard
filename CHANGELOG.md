@@ -1,11 +1,11 @@
 # Changelog
 
-## 1.0.0 — Prepared for owner acceptance (2026-12-14; not published)
+## 1.0.0 — Owner accepted (2026-12-14; not published)
 
 - Final source-only version metadata and release notes prepared from verified RC2.
 - All RC2 application, PostgreSQL, security audit, browser, installed LCD license, ESP32 compilation and bounded publication audit jobs passed.
 - Record final firmware memory consumption and artifact checksums. Preserve the exact previously reviewed eight synthetic screenshots and their receipt.
-- Owner acceptance, final metadata-commit checks and explicit authorization to publish remain required. No tag or release created.
+- Final metadata-commit checks passed, including PostgreSQL. All four owner acceptance requirements approved and recorded. Separate public-release authorization remains required; no tag or release created.
 
 ## 1.0.0-rc.2 — Private source release candidate (2026-12-14)
 

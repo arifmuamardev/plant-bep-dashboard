@@ -1,5 +1,5 @@
 {
-  "status": "PREPARED_FOR_OWNER_ACCEPTANCE_NOT_PUBLISHED",
+  "status": "OWNER_ACCEPTED_PRIVATE_NOT_PUBLISHED",
   "target_version": "1.0.0",
   "verified_application_commit": "1e25059deb1eaeb614beff0d38e584874372c9ba",
   "verification": {
@@ -38,11 +38,55 @@
   "owner_acceptance": {
     "reported_permission_secured": true,
     "reported_date": "2026-12-14",
-    "final_mit_scope_and_copyright_wording": "PENDING",
-    "manual_confidentiality_and_credential_review": "PENDING",
-    "accept_source_only_and_unverified_hardware_limitations": "PENDING",
-    "public_visibility_authorization": "NOT_GRANTED"
+    "final_mit_scope_and_copyright_wording": "APPROVED_BY_OWNER",
+    "manual_confidentiality_and_credential_review": "CONFIRMED_BY_OWNER",
+    "accept_source_only_and_unverified_hardware_limitations": "APPROVED_BY_OWNER",
+    "public_visibility_authorization": "NOT_GRANTED",
+    "recorded_date": "2026-12-14",
+    "receipt": "docs/evidence/OWNER-ACCEPTANCE-20261214.json"
   },
   "distribution": "source-only; no original experimental records or installed dependencies, compiled firmware or prebuilt bundles",
-  "publication": "PRIVATE; no tag or GitHub release created"
+  "publication": "PRIVATE; no tag or GitHub release created",
+  "accepted_commit": "a0a37e35fd49218279cc99b1443453045995caae",
+  "final_verification": {
+    "commit": "a0a37e35fd49218279cc99b1443453045995caae",
+    "release_workflow": {
+      "run": 49299236967,
+      "status": "success",
+      "php": {
+        "job": 151686790721,
+        "passed": 98,
+        "skipped": 1,
+        "assertions": 335,
+        "frontend_build": "success"
+      },
+      "postgres": {
+        "job": 151686790302,
+        "passed": 3,
+        "assertions": 41,
+        "interactive_administrator_provisioning": "success"
+      },
+      "dependency_audit": {
+        "job": 151686790942,
+        "composer_advisories": 0,
+        "npm_vulnerabilities": 0
+      }
+    },
+    "publication_audit": {
+      "run": 49299236969,
+      "job": 151686790150,
+      "status": "success",
+      "reachable_commits": 19,
+      "unique_blobs": 283,
+      "blocking_findings": 0,
+      "unexpected_binaries": 0,
+      "screenshot_hash_mismatches": 0,
+      "reviewed_receipt_match": true
+    },
+    "firmware_browser_baseline": {
+      "commit": "1e25059deb1eaeb614beff0d38e584874372c9ba",
+      "run": 49297775991,
+      "status": "success"
+    }
+  }
 }
