@@ -13,9 +13,12 @@ Derived from the May 2026 implementation associated with ICTIIA 2026 (DOI 10.110
 
 ## Remaining gates
 
-- [ ] Repeat source scan on final imported tree and verify independent Git history. Complete manual review for private content beyond regex detection.
+- [x] Verified independent source import: 187 files, two independent commits, no historical research Git ancestry; revised source audit found zero blocking regex patterns and nine expected external-service references.
+- [ ] Repeat scan and manual confidentiality review on final release tree, branches and history.
 - [ ] Verify exact dependency license text/notices and firmware library identities; confirm project copyright and contributor/institutional acknowledgments.
-- [ ] Run PHP lint, PHPUnit, frontend build, dependency vulnerability audits, isolated PostgreSQL migrations/admin/demo/evaluation and browser/security acceptance.
+- [x] Baseline CI: PHP lint, frontend build, 97 PHP tests / 302 assertions (one PostgreSQL-only skip); isolated PostgreSQL migration and 2 installation/evaluation tests / 16 assertions.
+- [x] Dependency remediation branch: strict Composer and npm advisory audits reported zero vulnerabilities; Vite 8 build and the same PHP tests passed. Verified locks imported without the temporary write-enabled workflow.
+- [ ] Re-run all CI on integrated main, including PostgreSQL with updated locks. Verify interactive administrator provisioning, manual browser/security acceptance, and final dependency notices.
 - [ ] Compile firmware and verify TLS and least-privilege ingestion access using a disposable project; never connect tests to production.
 - [ ] Verify historical credential rotation/revocation where appropriate outside this release.
 - [ ] Finalize documentation, demonstration and release metadata. Make public only after owner review and acceptance.

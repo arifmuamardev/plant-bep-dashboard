@@ -124,4 +124,4 @@ jobs:
           composer audit --locked --no-interaction
       - name: npm lockfile advisory check
         if: always()
-        run: npm audit --package-lock-only --audit-level=high
+        run: npm audit --package-lock-only --audit-level=low

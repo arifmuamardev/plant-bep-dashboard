@@ -1,38 +1,91 @@
-# Plant BEP Dashboard — ICTIIA research-software edition
+# Plant BEP Dashboard
 
-A contextual traceability platform for plant bioelectric potential (BEP) experiments: environmental telemetry, plant metadata, experiment sessions, event/stimulus annotation, charts, session comparison and synthetic data simulation.
+**IoT environmental monitoring and experiment-context traceability for plant bioelectric potential (BEP) research.**
 
-**Private release preparation, not a published or security-certified release.** This candidate derives from the preserved May 2026 implementation; exact camera-ready evaluation commit is not established. The original research data is not distributed. The platform supplements an external BEP recorder, not a replacement for it.
+Plant BEP Dashboard brings environmental sensor readings, plant and location metadata, experiment sessions and stimulus annotations into one research workspace. It is a maintained research-software edition of the system described in the ICTIIA 2026 publication.
 
-## Research citation
+> Private release candidate: not yet published. Original experimental records, unpublished research protocols and deployment configuration are not distributed.
 
-Arif Mu'amar Wahid and Hidetaka Nambo, "An Integrated IoT and Cloud-Based Contextual Traceability Platform for Controlled Plant Bioelectric Potential Experiments," 2026 3rd International Conference on Technology Innovation and Its Applications (ICTIIA), pp. 1–6. [DOI: 10.1109/ICTIIA70925.2026.11717113](https://doi.org/10.1109/ICTIIA70925.2026.11717113).
+## What you can do
 
-The paper evaluated 17,347 sensor-log rows. Demo data here is synthetic, not the original evaluation.
+- Monitor temperature, relative humidity, light intensity and motion with time-series charts and recent readings.
+- Register plants, experiment locations and time-bounded sessions; assign specimens to acquisition channels.
+- Record stimulus transitions and observations, inspect contextual readings, compare sessions, and export experiment records.
+- Explore the workflow without hardware using synthetic sensor readings and local demo fixtures.
+- Run a system evaluation for data completeness, sampling, experiment coverage, query performance and response times.
+- Optionally connect an independently configured ESP32 device and enable authenticated live updates.
 
-## Draft local installation (not yet verified)
+This software is a contextual traceability layer, not a replacement for a bioelectric signal recorder, a validated signal classifier, or a multi-tenant production service. The open-source edition is derived from the May 2026 implementation; the exact camera-ready evaluation commit has not been established.
 
-Use PHP 8.2+, Composer, Node.js/npm and a fresh PostgreSQL database. Never connect this candidate to the research or production database.
+## Architecture
+
+```mermaid
+flowchart LR
+    A[ESP32 environmental sensors] --> B[(PostgreSQL / Supabase)]
+    B --> C[Laravel application]
+    C --> D[Dashboard and experiment records]
+    C --> E[CSV and JSON exports]
+    F[Synthetic demo] --> B
+```
+
+Laravel 12, PostgreSQL, Blade, Tailwind CSS, Chart.js and ESP32 firmware. Real-time WebSocket updates and external services are optional.
+
+## Local installation
+
+The verified CI environment uses PHP 8.3, Composer 2, Node.js 22 (22.12 or newer), npm and PostgreSQL 17. PHP's PDO PostgreSQL driver is required; PHPUnit's default test suite also uses PDO SQLite. Use a fresh database under your control, never a live research or production database.
 
 ```sh
+git clone https://github.com/arifmuamardev/plant-bep-dashboard.git
+cd plant-bep-dashboard
 composer install
 npm ci
 cp .env.example .env
 php artisan key:generate
-# Configure an isolated local database in .env before migration.
+# Edit .env with your isolated local database settings before proceeding.
 php artisan migrate
 php artisan db:seed
 php artisan bep:create-admin
-# Optional synthetic locations/plants/sensor logs, local/testing only:
+# Optional synthetic locations, plants and sensor records (local/testing only):
 php artisan db:seed --class=DemoSeeder
 npm run build
 php artisan serve --host=127.0.0.1
 ```
 
-Open http://127.0.0.1:8000 with the newly created administrator. No default accounts are installed. Test with `php artisan test` and `npm run build`. For system evaluation, use `php artisan app:evaluate-system --repetitions=1 --csv --extract-datasets` against a disposable synthetic database only.
+Open http://127.0.0.1:8000 and sign in with your newly created administrator account. No default accounts are installed.
 
-## Device and external services
+See [synthetic demonstration](docs/DEMO.md) for a hardware-free walkthrough.
 
-The firmware is source-only: copy the example device header to the ignored local configuration file, configure your own project, least-privilege ingestion access and trusted root CA. Never use a service-role key or bypass certificate verification. Firmware compilation, RLS and TLS acceptance remain gates.
+## Testing and evaluation
 
-External AI is disabled by default. Enabling it sends selected prompts, telemetry summaries and user-provided protocol content to Gemini. Weather requests are disabled by default; setting BEP_WEATHER_ENABLED=true may transmit coordinates to Open-Meteo, and Telegram alerting sends alert text to the configured destination. Use only data you are authorized to share. WebSockets require explicitly configured Reverb and authenticated private-channel verification. The historical code is a single-lab application, not a hardened multi-tenant service. Do not configure external services or WebSockets until the privacy and security gates are verified. The proposed MIT license is staged in LICENSE for owner review before publication. See THIRD_PARTY_NOTICES.md and docs/RELEASE-READINESS.md.
+```sh
+php artisan test
+npm run build
+composer audit --locked
+npm audit --package-lock-only
+```
+
+On an isolated synthetic PostgreSQL database, after creating an administrator and an example experiment, run:
+
+```sh
+php artisan app:evaluate-system --repetitions=1 --csv --extract-datasets
+```
+
+Evaluation exports are written to the local private storage disk (by default `storage/app/private/evaluation/`). These are new measurements of your installation, not reproduction of the paper's original 17,347 sensor-log records.
+
+## Firmware and privacy
+
+The ESP32 sketch is included as source. Configure your own device endpoint, least-privilege ingestion credentials and trusted root CA in the ignored device configuration header. Never embed a service-role key or bypass TLS validation. Firmware compilation and real-device ingestion validation are separate release gates.
+
+AI and weather requests are off by default. Enabling them may send experiment context, user-provided protocols or coordinates to external providers. Telegram is optional and requires credentials; Reverb requires separate authenticated WebSocket configuration. Use only data authorized for these services. Keep confidential data and credentials outside Git.
+
+## Research citation
+
+Arif Mu'amar Wahid and Hidetaka Nambo, "An Integrated IoT and Cloud-Based Contextual Traceability Platform for Controlled Plant Bioelectric Potential Experiments," 2026 3rd International Conference on Technology Innovation and Its Applications (ICTIIA), pp. 1–6.
+
+[DOI: 10.1109/ICTIIA70925.2026.11717113](https://doi.org/10.1109/ICTIIA70925.2026.11717113)
+
+The paper reports evaluation on 17,347 contextual sensor-log rows. Synthetic examples shipped here are not the original experimental data. Use [CITATION.cff](CITATION.cff) when citing the associated work.
+
+## License and contribution
+
+MIT license staged for final rights-holder and attribution review. See [LICENSE](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md), [contributing](CONTRIBUTING.md), [security policy](SECURITY.md) and [release gates](docs/RELEASE-READINESS.md).
