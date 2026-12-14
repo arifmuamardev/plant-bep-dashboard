@@ -4,7 +4,7 @@
 
 Plant BEP Dashboard brings environmental sensor readings, plant and location metadata, experiment sessions and stimulus annotations into one research workspace. It is a maintained research-software edition of the system described in the ICTIIA 2026 publication.
 
-> Private release candidate: not yet published. Original experimental records, unpublished research protocols and deployment configuration are not distributed.
+> v1.0.0-rc.1 · Private source release candidate: not yet published. Original experimental records, unpublished research protocols and deployment configuration are not distributed.
 
 ## What you can do
 
@@ -16,6 +16,16 @@ Plant BEP Dashboard brings environmental sensor readings, plant and location met
 - Optionally connect an independently configured ESP32 device and enable authenticated live updates.
 
 This software is a contextual traceability layer, not a replacement for a bioelectric signal recorder, a validated signal classifier, or a multi-tenant production service. The open-source edition is derived from the May 2026 implementation; the exact camera-ready evaluation commit has not been established.
+
+## Synthetic demonstration
+
+The following screenshots show the actual application using generated environmental readings, two synthetic experiment sessions and four stimulus annotations. They are not original paper measurements.
+
+![Synthetic dashboard](docs/screenshots/02-dashboard.png)
+
+![Two-session comparison](docs/screenshots/07-comparison.png)
+
+See the [eight reviewed screenshots and provenance](docs/screenshots/README.md) and [demo walkthrough](docs/DEMO.md).
 
 ## Architecture
 
@@ -88,4 +98,4 @@ The paper reports evaluation on 17,347 contextual sensor-log rows. Synthetic exa
 
 ## License and contribution
 
-MIT license staged for final rights-holder and attribution review. See [LICENSE](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md), [contributing](CONTRIBUTING.md), [security policy](SECURITY.md) and [release gates](docs/RELEASE-READINESS.md).
+Proposed MIT license staged for final rights-holder and attribution review. See [contributors and acknowledgments](CONTRIBUTORS.md), [changelog](CHANGELOG.md) and [private release candidate notes](docs/RELEASE-CANDIDATE.md). See [LICENSE](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md), [contributing](CONTRIBUTING.md), [security policy](SECURITY.md) and [release gates](docs/RELEASE-READINESS.md).

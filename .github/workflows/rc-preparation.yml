@@ -1,0 +1,109 @@
+name: Private RC preparation evidence
+on:
+  push:
+    branches: [oss/v1.0.0-rc.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preserve:
+    if: github.ref == 'refs/heads/oss/v1.0.0-rc.1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Retrieve exact previously reviewed artifact and preserve approved files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = arifmuamardev/plant-bep-dashboard
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git ls-remote origin refs/heads/oss/v1.0.0-rc.1 | cut -f1)" = "$EXPECTED_HEAD"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16751293633" > "$RUNNER_TEMP/artifact.json"
+          python3 - <<'PY'
+          import json, os, pathlib
+          a = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "artifact.json").read_text())
+          assert a["name"] == "synthetic-browser-evidence" and not a["expired"]
+          assert a["workflow_run"]["id"] == 49286939715
+          assert a["workflow_run"]["head_sha"] == "05571b6a0c16f74ce170be5f689d3d7cae05d8b4"
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16751293633/zip" > "$RUNNER_TEMP/verified-browser.zip"
+          python3 scripts/preserve_reviewed_screenshots.py "$RUNNER_TEMP/verified-browser.zip"
+          git add -- docs/screenshots/*.png docs/screenshots/receipt.json
+          git diff --cached --stat
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "docs: preserve exact reviewed synthetic screenshots and browser receipt"
+          git push origin HEAD:refs/heads/oss/v1.0.0-rc.1
+  web-notices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, dom, curl, pdo_sqlite, pdo_pgsql
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact locked packages without application scripts
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress --no-scripts --no-plugins
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Collect exact installed notice evidence
+        run: python3 scripts/collect_license_evidence.py web "$RUNNER_TEMP/web-licenses"
+      - name: Validate Citation File Format
+        run: |
+          python -m pip install cffconvert==2.0.0
+          cffconvert --validate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-license-evidence
+          path: ${{ runner.temp }}/web-licenses/
+          if-no-files-found: warn
+          retention-days: 14
+  firmware-notices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: '1.6.0'
+      - name: Install exact compiler and library versions
+        run: |
+          arduino-cli config init
+          arduino-cli config set directories.user "$RUNNER_TEMP/arduino-user"
+          arduino-cli config set directories.data "$RUNNER_TEMP/arduino-data"
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.13
+          arduino-cli lib update-index
+          arduino-cli lib install "WiFiManager@2.0.17" "LiquidCrystal I2C@1.1.2" "Adafruit BusIO@1.17.4" "RTClib@2.1.4" "BH1750@1.3.0" "Adafruit Unified Sensor@1.2.0" "DHT sensor library@1.4.7" "ArduinoJson@7.4.3"
+      - name: Record installed firmware notices
+        run: python3 scripts/collect_license_evidence.py firmware "$RUNNER_TEMP/firmware-licenses" "$RUNNER_TEMP/arduino-data/packages/esp32/hardware/esp32/3.3.13" "$RUNNER_TEMP/arduino-user/libraries"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firmware-license-evidence
+          path: ${{ runner.temp }}/firmware-licenses/
+          if-no-files-found: warn
+          retention-days: 14

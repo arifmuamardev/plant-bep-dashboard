@@ -1,0 +1,14 @@
+# Changelog
+
+## 1.0.0-rc.1 — Private release candidate (2026-12-14)
+
+Initial independent research-software source edition associated with ICTIIA 2026. No public release has been made.
+
+- Preserve environmental monitoring, plant/location management, sessions, stimulus annotation, comparison, simulation, exports and system evaluation.
+- Remove original research data, personal paths, historical device configuration and default accounts; require independent setup.
+- Upgrade locked dependencies; use authenticated telemetry channels, opt-in external services and certificate verification in device source.
+- Bundle chart dependencies locally; correct comparison elapsed-time alignment, preserve missing values, improve responsive navigation.
+- Verify PHP tests, PostgreSQL installation/evaluation, frontend build, dependency advisory checks, ESP32 source compilation, Chromium synthetic demonstration and bounded Git history audit.
+- Preserve the exact reviewed synthetic screenshots and receipt once the guarded artifact import completes.
+
+Known limitations: mixed English/Indonesian UI labels, generic ESP32 target and LCD compatibility warning, tight firmware flash capacity, no physical hardware/TLS/ingestion acceptance, no original data or claim of byte-identical reproduction, no multi-tenant security certification. Final authorization, rights-holder wording, installed-license evidence review and publication acceptance remain separate gates.
