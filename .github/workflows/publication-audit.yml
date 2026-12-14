@@ -1,0 +1,26 @@
+name: Publication content and history audit
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Audit fetched history, source boundaries and license declarations
+        run: python3 scripts/publication_audit.py
+      - name: Save redacted audit receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-audit
+          path: ${{ runner.temp }}/publication-audit.json
+          if-no-files-found: warn
+          retention-days: 14
