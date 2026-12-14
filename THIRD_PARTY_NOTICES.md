@@ -17,3 +17,19 @@ The ESP32 sketch is source-only. It uses the ESP32 Arduino core and WiFiManager 
 Associated publication: A. M. Wahid and H. Nambo, ICTIIA 2026, DOI 10.1109/ICTIIA70925.2026.11717113. Cite the paper for research attribution; its PDF is not distributed. Confirm precise project copyright holder and contributor notices, and any applicable institutional acknowledgments, before changing repository visibility. External APIs have separate terms. The owner has confirmed permission to open-source; this notice and the proposed MIT copyright line remain subject to final owner review.
 
 Chart.js 4.6.3 and chartjs-plugin-annotation 3.1.0 are MIT-licensed and now loaded through the locked local frontend build, rather than historical CDN scripts. See https://github.com/chartjs/Chart.js and https://github.com/chartjs/chartjs-plugin-annotation; retain their applicable license notices when redistributing built assets.
+
+## Source-only release license review
+
+The exact locked Nette schema and utils source notices offer the BSD option (selected for this distribution):
+- https://github.com/nette/schema/blob/af9fa8a86bfca9b02b10346220db26e62ef942ec/license.md
+- https://github.com/nette/utils/blob/6bf24518accf32cf845bca305e0b92078700fd01/license.md
+
+The exact phpoption/phpoption source notice is Apache-2.0: https://github.com/schmittjoh/php-option/blob/67b192b6a42ec03944b972d6e633ddec78ad2c6d/LICENSE. Retain its applicable notices. All 12 MPL-2.0 Lightning CSS package entries are development dependencies (including optional platform binaries); caniuse-lite's CC-BY-4.0 declaration is also a development dependency. These packages are not vendored or redistributed in this source-only candidate. Verify and preserve applicable notices before any binary or prebuilt asset distribution. The private RC workflow collects exact installed notice files and records uninstalled optional variants and any missing root notice, rather than treating lockfile declarations as proof of compliance.
+
+See [CONTRIBUTORS.md](CONTRIBUTORS.md) for manuscript acknowledgments and historical source contribution credit. The final copyright-holder wording remains an owner acceptance gate.
+
+## Installed-license and source review (2026-12-14)
+
+Private workflow [49296281988](https://github.com/arifmuamardev/plant-bep-dashboard/actions/runs/49296281988) passed all three jobs. CFF validation passed. The web inventory covers 279 lock entries (254 installed; 25 optional entries for other platforms); 248 notice files were collected and their hashes verified. Seven installed packages lack a root notice: Pusher (MIT attribution in exact locked README), Alpine (MIT in exact upstream tag), two Rolldown binary packages (MIT project license at v1.4.0), and agent-base, dlv and https-proxy-agent (MIT declarations, exact historical notice retrieval unresolved; development dependencies). No installed dependency contents are included in the release. See the permanent [license review receipt](docs/evidence/RC-LICENSE-REVIEW-20261214.json).
+
+Nine exact firmware entries were installed; seven notice files were collected and verified. Adafruit BusIO, ArduinoJson, BH1750, DHT, RTClib and WiFiManager carry MIT notices; Adafruit Unified Sensor carries Apache-2.0. The exact ESP32 core tag supplies LGPL-2.1 text; separate components may have additional terms. The pinned LiquidCrystal I2C 1.1.2 library has **unknown license** in the [Arduino catalog](https://docs.arduino.cc/libraries/liquidcrystal-i2c/); neither the installed package nor the reviewed [tagged source](https://github.com/johnrickman/LiquidCrystal_I2C/tree/1.1.2) provides a clear license grant. Do not redistribute that library or compiled firmware until its rights are resolved or a verified replacement is adopted. Source-only release of our independently authored sketch is the proposed boundary, not a legal certification. Final contributor/rightsholder authorization remains an owner acceptance gate.

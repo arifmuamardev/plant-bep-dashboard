@@ -57,6 +57,9 @@ for commit in commits:
             record("excluded_path", path, sha)
         blob_paths.setdefault(sha, set()).add(path)
 
+approved_manifest = json.loads((root / 'docs/screenshots/manifest.json').read_text())
+approved_pngs = {e['path']: e for e in approved_manifest['screenshots']}
+approved_binary = []
 binary = []
 for sha, paths in blob_paths.items():
     data = git("cat-file", "blob", sha)
@@ -65,7 +68,11 @@ for sha, paths in blob_paths.items():
         if "\0" in source:
             raise UnicodeError("binary")
     except UnicodeError:
-        binary.append({"blob": sha, "paths": sorted(paths), "bytes": len(data)})
+        matches = [approved_pngs.get(p) for p in paths]
+        if matches and all(e is not None and e['bytes'] == len(data) and e['sha256'] == hashlib.sha256(data).hexdigest() for e in matches) and data[:8] == b'\x89PNG\r\n\x1a\n':
+            approved_binary.append({'paths': sorted(paths), 'sha256': hashlib.sha256(data).hexdigest()})
+        else:
+            binary.append({"blob": sha, "paths": sorted(paths), "bytes": len(data)})
         continue
     for number, line in enumerate(source.splitlines(), 1):
         for name, pat in compiled.items():
@@ -74,7 +81,8 @@ for sha, paths in blob_paths.items():
                     record(name, path, sha, number)
 
 required = ["README.md", "LICENSE", "CITATION.cff", "THIRD_PARTY_NOTICES.md",
-            "SECURITY.md", "CONTRIBUTING.md", "docs/DEMO.md", "docs/FIRMWARE.md"]
+            "SECURITY.md", "CONTRIBUTING.md", "docs/DEMO.md", "docs/FIRMWARE.md",
+            "CONTRIBUTORS.md", "CHANGELOG.md", "docs/RELEASE-CANDIDATE.md", "docs/screenshots/README.md"]
 missing_docs = [p for p in required if not (root / p).is_file()]
 composer = json.loads((root / "composer.lock").read_text())
 npm = json.loads((root / "package-lock.json").read_text())
@@ -109,6 +117,9 @@ result = {
     "unique_blobs_scanned": len(blob_paths),
     "blocking_findings": findings,
     "binary_requires_review": binary,
+    "approved_synthetic_pngs": approved_binary,
+    "missing_or_changed_reviewed_screenshots": [p for p, e in approved_pngs.items() if not (root / p).is_file() or hashlib.sha256((root / p).read_bytes()).hexdigest() != e["sha256"]],
+    "reviewed_browser_receipt_match": (root / approved_manifest["receipt"]["path"]).is_file() and hashlib.sha256((root / approved_manifest["receipt"]["path"]).read_bytes()).hexdigest() == approved_manifest["receipt"]["sha256"],
     "missing_release_documents": missing_docs,
     "dependency_license_inventory": {"composer": php_inv, "npm": npm_inv},
     "historical_cdn_chart_references_in_current_tree": external_chart,
@@ -120,7 +131,8 @@ result = {
     ],
 }
 if (set(roots) != {EXPECTED_ROOT} or findings or binary or missing_docs
-    or php_inv["missing_license"] or npm_inv["missing_license"] or external_chart):
+    or php_inv["missing_license"] or npm_inv["missing_license"] or external_chart
+    or result["missing_or_changed_reviewed_screenshots"] or not result["reviewed_browser_receipt_match"]):
     result["status"] = "REVIEW_REQUIRED"
 out = pathlib.Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "publication-audit.json"
 out.write_text(json.dumps(result, indent=2) + "\n")

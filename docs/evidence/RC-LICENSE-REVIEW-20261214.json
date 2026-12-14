@@ -1,0 +1,109 @@
+{
+  "status": "SOURCE_ONLY_LICENSE_REVIEW_WITH_DOCUMENTED_LIMITATIONS",
+  "version": "1.0.0-rc.1",
+  "workflow": 49296281988,
+  "source_commit": "89d61f8d5cf40c6185ddee9cf5cc6245d5ab7bce",
+  "web": {
+    "artifact_id": 16756166412,
+    "archive_sha256": "8f8787737373751da9ef6fb443ddacb5819075b5b3352f41d2b59215118709b8",
+    "inventory_sha256": "2be5846ad0c3ae81e4e32bf771468993659031ba539c1ccb8942524bf0522f96",
+    "lock_entries": 279,
+    "installed": 254,
+    "uninstalled_optional": 25,
+    "notice_files": 248,
+    "notice_hash_mismatches": 0,
+    "cff_validation": "PASS",
+    "missing_installed_root_notices": [
+      {
+        "package": "pusher/pusher-php-server 7.3.0",
+        "disposition": "MIT attribution in exact locked upstream README",
+        "source": "https://github.com/pusher/pusher-http-php/blob/058d8464246118110a341fc2e6e70c7c8b6a7f2c/README.md"
+      },
+      {
+        "package": "alpinejs 3.15.12",
+        "disposition": "MIT text in exact upstream tag",
+        "source": "https://github.com/alpinejs/alpine/blob/v3.15.12/LICENSE.md"
+      },
+      {
+        "package": "@rolldown/binding-linux-x64-gnu and -musl 1.4.0",
+        "disposition": "MIT text in upstream v1.4.0; exact binary package notices absent",
+        "source": "https://github.com/rolldown/rolldown/blob/v1.4.0/LICENSE"
+      },
+      {
+        "package": "agent-base 6.0.2, dlv 1.1.3, https-proxy-agent 5.0.1",
+        "disposition": "MIT lock declarations; exact historical upstream notice retrieval unresolved; dev-only and not redistributed"
+      }
+    ]
+  },
+  "firmware": {
+    "artifact_id": 16754059996,
+    "archive_sha256": "e4fa01f9650e1d5ee114848611726bac4c087ed3c48da6de027b86e29ebd4041",
+    "inventory_sha256": "3d0f2f0f5e536d02524d2b7dd42fd4ddb2d2a84053e948f5bfac6f25580a029a",
+    "installed_entries": 9,
+    "notice_files": 7,
+    "notice_hash_mismatches": 0,
+    "packages": [
+      {
+        "package": "esp32 Arduino core 3.3.13",
+        "license": "LGPL-2.1 text at exact upstream tag; component-specific terms may differ",
+        "source": "https://github.com/espressif/arduino-esp32/blob/3.3.13/LICENSE.md"
+      },
+      {
+        "package": "LiquidCrystal I2C 1.1.2",
+        "license": "UNKNOWN; official catalog, installed package and reviewed upstream source lack a clear license grant",
+        "source": "https://docs.arduino.cc/libraries/liquidcrystal-i2c/",
+        "restriction": "Do not redistribute library or compiled firmware pending resolution"
+      },
+      {
+        "package": "Adafruit BusIO 1.17.4",
+        "license": "MIT"
+      },
+      {
+        "package": "Adafruit Unified Sensor 1.2.0",
+        "license": "Apache-2.0"
+      },
+      {
+        "package": "ArduinoJson 7.4.3",
+        "license": "MIT"
+      },
+      {
+        "package": "BH1750 1.3.0",
+        "license": "MIT"
+      },
+      {
+        "package": "DHT sensor library 1.4.7",
+        "license": "MIT notice"
+      },
+      {
+        "package": "RTClib 2.1.4",
+        "license": "MIT"
+      },
+      {
+        "package": "WiFiManager 2.0.17",
+        "license": "MIT"
+      }
+    ]
+  },
+  "attribution": {
+    "software": [
+      "Arif Mu'amar Wahid",
+      "Gilang Dely Mukti"
+    ],
+    "paper_authors": [
+      "Arif Mu'amar Wahid",
+      "Hidetaka Nambo"
+    ],
+    "acknowledged_technical_assistance": [
+      "Gilang Dely Mukti",
+      "Firman Zamzami Aziz"
+    ],
+    "acknowledged_support": [
+      "Universitas Amikom Purwokerto",
+      "Kanazawa University"
+    ],
+    "historical_commits": 34,
+    "gilang_commits": 3,
+    "rights_holder_scope": "Owner reports permission secured; exact final copyright wording and coverage of retained contributions/institutional rights require owner confirmation."
+  },
+  "release_boundary": "No vendored dependencies, prebuilt bundles or firmware binaries. Source-only candidate, not a legal clearance or authorization to publish."
+}

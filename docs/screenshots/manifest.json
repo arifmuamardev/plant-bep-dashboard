@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "source_run": 49286939715,
+  "source_artifact": 16751293633,
+  "source_commit": "05571b6a0c16f74ce170be5f689d3d7cae05d8b4",
+  "archive_sha256": "45d5a1576db18356f6644c0c17877abc124fa18c5bdb16216f7b62eb0467650b",
+  "review": "Eight actual Chromium screenshots reviewed; synthetic data only.",
+  "screenshots": [
+    {
+      "name": "01-login.png",
+      "path": "docs/screenshots/01-login.png",
+      "bytes": 28532,
+      "sha256": "35fe7821f12232cd2d5ae60039df28a89e3c69cfc8c54ea9e0b84ab3bab0f126",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "name": "02-dashboard.png",
+      "path": "docs/screenshots/02-dashboard.png",
+      "bytes": 229784,
+      "sha256": "b0eb22e40bf758d4814b0abb127f93723fdc063df652f300aaeaf5073d68d653",
+      "width": 1440,
+      "height": 1915
+    },
+    {
+      "name": "03-plants.png",
+      "path": "docs/screenshots/03-plants.png",
+      "bytes": 89597,
+      "sha256": "d86f9c6831f46751be32b7c46a2f726a8cd5532ba0f25f8c27fc903a63abcf4c",
+      "width": 1440,
+      "height": 1045
+    },
+    {
+      "name": "04-locations.png",
+      "path": "docs/screenshots/04-locations.png",
+      "bytes": 88157,
+      "sha256": "668ab91a62145c3fe97bb24a2bcd5fea31841f26852891dd36df4901718917cb",
+      "width": 1440,
+      "height": 1045
+    },
+    {
+      "name": "05-experiments.png",
+      "path": "docs/screenshots/05-experiments.png",
+      "bytes": 125727,
+      "sha256": "761cab025db18e8e5e9dc3af8dc48c6ab9b7a3afec5f992f99ac0e8be581847e",
+      "width": 1440,
+      "height": 1045
+    },
+    {
+      "name": "06-experiment-detail.png",
+      "path": "docs/screenshots/06-experiment-detail.png",
+      "bytes": 529928,
+      "sha256": "2bfa4388fbd767821329f35532088f855f81c2ea2b94c7d214b4a221278ce6d1",
+      "width": 1440,
+      "height": 3786
+    },
+    {
+      "name": "07-comparison.png",
+      "path": "docs/screenshots/07-comparison.png",
+      "bytes": 129622,
+      "sha256": "ffb85c549d8969e6e2375a29ef969bb3bc3114157c3b4d378b02f0af84ea80fd",
+      "width": 1440,
+      "height": 1045
+    },
+    {
+      "name": "08-mobile-dashboard.png",
+      "path": "docs/screenshots/08-mobile-dashboard.png",
+      "bytes": 160996,
+      "sha256": "c73a9651bbad651a29b77c1c2e3390a80d5aca27b406ae4bae62a3e8277adf2d",
+      "width": 390,
+      "height": 3293
+    }
+  ],
+  "receipt": {
+    "name": "receipt.json",
+    "path": "docs/screenshots/receipt.json",
+    "bytes": 1463,
+    "sha256": "abee5b0b6168ae055fd07bf18644b9e031c11130794e4b332df920bad31eef67"
+  }
+}

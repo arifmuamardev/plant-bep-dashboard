@@ -22,3 +22,7 @@ Compilation is not a successful hardware, TLS, or ingestion test. No real device
 ## Verified compile receipt
 
 GitHub Actions run 49261897819: generic ESP32 compilation passed. Program storage: 1,234,568 / 1,310,720 bytes (94%; 76,152 bytes spare). Static dynamic memory: 51,936 / 327,680 bytes (15%; runtime heap not measured). LiquidCrystal I2C 1.1.2 warned that its declared AVR architecture may be incompatible with ESP32. This is a compilation success with a compatibility warning, not real-device acceptance. Avoid adding firmware features without reviewing flash/partition capacity.
+
+## Source-only licensing boundary
+
+Exact installed library notices were collected in private workflow 49296281988. The ESP32 core upstream tag includes LGPL-2.1 text. Arduino's catalog reports an unknown license for LiquidCrystal I2C 1.1.2, and its inspected upstream source contains no clear license grant. Do not redistribute that library or compiled firmware until its rights are resolved or a verified replacement is adopted. The candidate distributes only the independently authored sketch and setup instructions. See ../THIRD_PARTY_NOTICES.md and evidence/RC-LICENSE-REVIEW-20261214.json.

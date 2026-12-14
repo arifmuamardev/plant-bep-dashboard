@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "fixture": {
+    "sessions": [
+      {
+        "id": 1,
+        "name": "Synthetic light session 1"
+      },
+      {
+        "id": 2,
+        "name": "Synthetic light session 2"
+      }
+    ],
+    "sensor_records": 120,
+    "event_count": 4,
+    "biological_measurements": 0
+  },
+  "checks": [
+    "Guest redirected to login",
+    "Login, dashboard, rendered chart and statistics API",
+    "Synthetic plants and locations visible",
+    "Session detail, environmental chart and stimulus annotations",
+    "JSON and CSV export contain only expected synthetic session records",
+    "Two synthetic sessions selected and comparison chart rendered",
+    "390px viewport: no page overflow, mobile navigation and disabled copilot verified",
+    "Logout revokes dashboard access"
+  ],
+  "page_errors": [],
+  "http_5xx": [],
+  "blocked_nonallowlisted_requests": [],
+  "external_network_policy": "deny all non-loopback browser requests",
+  "screenshots": [
+    "01-login.png",
+    "02-dashboard.png",
+    "03-plants.png",
+    "04-locations.png",
+    "05-experiments.png",
+    "06-experiment-detail.png",
+    "07-comparison.png",
+    "08-mobile-dashboard.png"
+  ],
+  "limitations": [
+    "Synthetic data only; no biological signals or production services.",
+    "All browser requests must target the local application; static chart assets are bundled.",
+    "Mobile screenshots require manual review; no hardware or live deployment validation."
+  ]
+}
