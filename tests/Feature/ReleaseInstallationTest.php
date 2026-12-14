@@ -11,6 +11,7 @@ use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -37,6 +38,39 @@ class ReleaseInstallationTest extends TestCase
         $user = User::factory()->create(['is_active' => true]);
         $user->assignRole('admin');
         $this->actingAs($user)->get('/dashboard')->assertOk();
+    }
+
+    public function test_interactive_administrator_provisioning(): void
+    {
+        Http::preventStrayRequests();
+        $this->seed();
+        $password = bin2hex(random_bytes(16));
+        $this->assertDatabaseCount('users', 0);
+        $this->artisan('bep:create-admin', ['--no-interaction' => true])
+            ->expectsOutput('Run interactively; do not pass a password via command-line arguments.')
+            ->assertExitCode(1);
+        $this->assertDatabaseCount('users', 0);
+        $this->artisan('bep:create-admin')
+            ->expectsQuestion('Name', 'Synthetic Administrator')
+            ->expectsQuestion('Email', 'administrator@example.invalid')
+            ->expectsQuestion('Password (at least 12 characters)', $password)
+            ->expectsQuestion('Confirm password', $password . 'mismatch')
+            ->assertExitCode(1);
+        $this->assertDatabaseCount('users', 0);
+        $this->artisan('bep:create-admin')
+            ->expectsQuestion('Name', 'Synthetic Administrator')
+            ->expectsQuestion('Email', 'administrator@example.invalid')
+            ->expectsQuestion('Password (at least 12 characters)', $password)
+            ->expectsQuestion('Confirm password', $password)
+            ->expectsOutput('Administrator created.')
+            ->assertExitCode(0);
+        $user = User::where('email', 'administrator@example.invalid')->firstOrFail();
+        $this->assertTrue($user->hasRole('admin'));
+        $this->assertTrue((bool) $user->is_active);
+        $this->assertTrue(Hash::check($password, $user->password));
+        $this->assertDatabaseCount('users', 1);
+        $this->post('/login', ['email' => $user->email, 'password' => $password])->assertRedirect('/dashboard');
+        $this->assertAuthenticatedAs($user);
     }
 
     public function test_postgres_evaluation_with_synthetic_records(): void

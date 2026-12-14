@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-rc.2 — Private source release candidate (2026-12-14)
+
+- Replace the unclear-license LiquidCrystal I2C 1.1.2 dependency with pinned LiquidCrystal_PCF8574 2.3.0 (BSD-3-Clause), preserving the display configuration and checking its exact installed license in CI.
+- Verify the interactive administrator setup with synthetic credentials and reject noninteractive or invalid provisioning.
+- Preserve the original eight verified screenshots and evidence. Draft v1.0.0 source-only release notes and explicit final owner acceptance gates.
+
+Physical LCD, sensor, TLS and isolated ingestion tests remain unverified. No binary redistribution or visibility change is authorized.
+
 ## 1.0.0-rc.1 — Private release candidate (2026-12-14)
 
 Initial independent research-software source edition associated with ICTIIA 2026. No public release has been made.

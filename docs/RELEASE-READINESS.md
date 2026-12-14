@@ -55,3 +55,7 @@ Firmware rerun 49286939715 completed successfully. Historical attribution verifi
 ## RC evidence collection
 
 Workflow 49296281988 passed all three jobs. The eight approved screenshot bytes and original passing receipt are preserved; CFF schema validation passed. Installed license evidence (248 web notice files and seven firmware notice files) was reviewed with zero notice-file hash mismatches. Exact license review found an unknown license for independently installed LiquidCrystal I2C 1.1.2 and three development dependencies with exact historical notices still unresolved. No bundled libraries or compiled firmware are authorized for release. See docs/evidence/RC-LICENSE-REVIEW-20261214.json. Final copyright wording and permission scope need owner confirmation. Re-run the publication audit against the integrated candidate before any visibility decision.
+
+## RC2 final source-only preparation
+
+Run 49297016169 completed all three jobs successfully, including PostgreSQL installation and evaluation. Replace the ambiguous LCD dependency with the exact BSD-3-Clause LiquidCrystal_PCF8574 2.3.0 release. Preserve the 0x27 / 20x4 display and existing Wire bus; check the installed license bytes and absence of the former dependency in CI. Add regression coverage for interactive administrator provisioning and reject noninteractive or invalid input. The remaining gates are summarized in docs/OWNER-ACCEPTANCE.md; draft final release notes do not authorize publication. Re-run CI and the bounded audit before pinning RC2.

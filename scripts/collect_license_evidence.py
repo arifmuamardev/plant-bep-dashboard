@@ -58,7 +58,7 @@ elif mode == "firmware":
     libroot = pathlib.Path(sys.argv[4])
     collect("esp32 Arduino core", "3.3.13", "see installed notices", core, "firmware")
     assert core.is_dir()
-    expected = {"WiFiManager":"2.0.17", "LiquidCrystal I2C":"1.1.2", "Adafruit BusIO":"1.17.4",
+    expected = {"WiFiManager":"2.0.17", "LiquidCrystal_PCF8574":"2.3.0", "Adafruit BusIO":"1.17.4",
                 "RTClib":"2.1.4", "BH1750":"1.3.0", "Adafruit Unified Sensor":"1.2.0",
                 "DHT sensor library":"1.4.7", "ArduinoJson":"7.4.3"}
     found = {}
@@ -69,6 +69,7 @@ elif mode == "firmware":
         collect(name, version, fields.get("license", "see installed notices"), props.parent, "firmware")
         records[-1]["upstream"] = fields.get("url")
         records[-1]["architectures"] = fields.get("architectures")
+    assert 'LiquidCrystal I2C' not in found, 'Removed ambiguous LCD library is installed'
     for name, version in expected.items():
         assert found.get(name) == version, (name, found.get(name))
 else:

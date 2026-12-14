@@ -7,7 +7,7 @@
  *
  *  Library yang dibutuhkan (install via Library Manager):
  *  - WiFiManager           by tzapu              >= 2.0.17
- *  - LiquidCrystal_I2C     by Frank de Brabander
+ *  - LiquidCrystal_PCF8574 by Matthias Hertel  == 2.3.0 (BSD-3-Clause)
  *  - RTClib                by Adafruit            >= 2.1.0
  *  - BH1750                by Christopher Laws
  *  - DHT sensor library    by Adafruit            >= 1.4.0
@@ -33,7 +33,7 @@
 #include <HTTPClient.h>
 #include <WiFiManager.h>
 #include <ArduinoJson.h>
-#include <LiquidCrystal_I2C.h>
+#include <LiquidCrystal_PCF8574.h>
 #include <RTClib.h>
 #include <BH1750.h>
 #include <DHT.h>
@@ -79,7 +79,7 @@
 //  OBJEK GLOBAL
 // ============================================================
 
-LiquidCrystal_I2C lcd(0x27, 20, 4);
+LiquidCrystal_PCF8574 lcd(0x27);
 RTC_DS3231        rtc;
 BH1750            lightMeter;
 DHT               dht(PIN_DHT, DHTTYPE);
@@ -193,8 +193,8 @@ void loop() {
 // ============================================================
 
 void setupLcd() {
-  lcd.init();
-  lcd.backlight();
+  lcd.begin(20, 4, Wire);
+  lcd.setBacklight(255);
   lcd.clear();
 }
 

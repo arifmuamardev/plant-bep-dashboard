@@ -4,7 +4,7 @@
 
 Plant BEP Dashboard brings environmental sensor readings, plant and location metadata, experiment sessions and stimulus annotations into one research workspace. It is a maintained research-software edition of the system described in the ICTIIA 2026 publication.
 
-> v1.0.0-rc.1 · Private source release candidate: not yet published. Original experimental records, unpublished research protocols and deployment configuration are not distributed.
+> v1.0.0-rc.2 · Private source release candidate: not yet published. Original experimental records, unpublished research protocols and deployment configuration are not distributed.
 
 ## What you can do
 
@@ -84,7 +84,7 @@ Evaluation exports are written to the local private storage disk (by default `st
 
 ## Firmware and privacy
 
-The ESP32 sketch is included as source. Configure your own device endpoint, least-privilege ingestion credentials and trusted root CA in the ignored device configuration header. Never embed a service-role key or bypass TLS validation. Firmware compilation and real-device ingestion validation are separate release gates.
+The ESP32 sketch is included as source and uses the independently installed BSD-3-Clause LiquidCrystal_PCF8574 2.3.0 LCD library. See [firmware setup and limitations](docs/FIRMWARE.md). No compiled firmware or third-party libraries are shipped. Configure your own device endpoint, least-privilege ingestion credentials and trusted root CA in the ignored device configuration header. Never embed a service-role key or bypass TLS validation. Firmware compilation and real-device ingestion validation are separate release gates.
 
 AI and weather requests are off by default. Enabling them may send experiment context, user-provided protocols or coordinates to external providers. Telegram is optional and requires credentials; Reverb requires separate authenticated WebSocket configuration. Use only data authorized for these services. Keep confidential data and credentials outside Git.
 

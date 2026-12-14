@@ -50,8 +50,8 @@ for commit in commits:
         if kind != "blob" or mode not in ("100644", "100755"):
             record("unexpected_git_entry", path, sha)
             continue
-        if (path.startswith(("research/", "files/"))
-            or p.suffix.lower() in {".csv", ".pdf", ".sqlite", ".db", ".key", ".pem", ".xlsx", ".zip"}
+        if (path.startswith(("research/", "files/", "vendor/", "node_modules/", "public/build/"))
+            or p.suffix.lower() in {".csv", ".pdf", ".sqlite", ".db", ".key", ".pem", ".xlsx", ".zip", ".bin", ".elf", ".hex", ".uf2", ".a", ".o"}
             or p.name in {"UserSeeder.php", "device_config.h"}
             or (p.name.startswith(".env") and p.name != ".env.example")):
             record("excluded_path", path, sha)
