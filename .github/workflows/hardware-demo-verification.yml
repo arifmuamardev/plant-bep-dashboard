@@ -97,8 +97,6 @@ jobs:
       BROADCAST_CONNECTION: 'null'
       VITE_REVERB_APP_KEY: ''
       BEP_BROWSER_FIXTURE: '1'
-      BEP_BROWSER_OUTPUT: ${{ runner.temp }}/bep-browser-output
-      BEP_BROWSER_FIXTURE_FILE: ${{ runner.temp }}/bep-browser-fixture.json
     steps:
       - uses: actions/checkout@v4
         with:
@@ -131,7 +129,9 @@ jobs:
           password=$(openssl rand -hex 24)
           echo "::add-mask::$password"
           echo "BEP_BROWSER_PASSWORD=$password" >> "$GITHUB_ENV"
-          BEP_BROWSER_PASSWORD="$password" php tests/browser/seed_demo.php "$BEP_BROWSER_FIXTURE_FILE"
+          echo "BEP_BROWSER_OUTPUT=$RUNNER_TEMP/bep-browser-output" >> "$GITHUB_ENV"
+          echo "BEP_BROWSER_FIXTURE_FILE=$RUNNER_TEMP/bep-browser-fixture.json" >> "$GITHUB_ENV"
+          BEP_BROWSER_PASSWORD="$password" php tests/browser/seed_demo.php "$RUNNER_TEMP/bep-browser-fixture.json"
       - name: Exercise local application and capture real screenshots
         run: |
           set -euo pipefail
