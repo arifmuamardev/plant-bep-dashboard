@@ -1,0 +1,154 @@
+name: Firmware and synthetic browser verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'BEP IoT Arduino/**'
+      - 'tests/browser/**'
+      - 'app/**'
+      - 'database/**'
+      - 'resources/**'
+      - 'routes/**'
+      - 'config/**'
+      - 'composer.lock'
+      - 'package-lock.json'
+      - '.github/workflows/hardware-demo-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  firmware:
+    name: ESP32 source compile (no flashing)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: '1.6.0'
+      - name: Install pinned ESP32 core and libraries
+        run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.13
+          arduino-cli lib update-index
+          arduino-cli lib install "WiFiManager@2.0.17" "LiquidCrystal I2C@1.1.2" "Adafruit BusIO@1.17.4" "RTClib@2.1.4" "BH1750@1.3.0" "Adafruit Unified Sensor@1.2.0" "DHT sensor library@1.4.7" "ArduinoJson@7.4.3"
+      - name: Compile the real release sketch with dummy local configuration
+        run: |
+          set -euo pipefail
+          SKETCH="$RUNNER_TEMP/chamber_monitoring_v2_3"
+          mkdir -p "$SKETCH"
+          cp "BEP IoT Arduino/chamber_monitoring_v2_3.ino" "$SKETCH/"
+          cp "BEP IoT Arduino/device_config.example.h" "$SKETCH/device_config.h"
+          arduino-cli version
+          arduino-cli core list
+          arduino-cli lib list
+          arduino-cli compile --fqbn esp32:esp32:esp32 "$SKETCH" 2>&1 | tee "$RUNNER_TEMP/esp32-compile.txt"
+      - name: Save compile log only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: esp32-compile-evidence
+          path: ${{ runner.temp }}/esp32-compile.txt
+          if-no-files-found: warn
+          retention-days: 7
+  browser:
+    name: Isolated PostgreSQL and Chromium synthetic demonstration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: plant_bep_browser_ci
+          POSTGRES_USER: plant_bep_browser_ci
+          POSTGRES_PASSWORD: disposable-browser-ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U plant_bep_browser_ci -d plant_bep_browser_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      APP_ENV: testing
+      APP_DEBUG: 'false'
+      APP_URL: http://127.0.0.1:8000
+      APP_TIMEZONE: UTC
+      IOT_SOURCE_TIMEZONE: UTC
+      IOT_DISPLAY_TIMEZONE: UTC
+      APP_LOCALE: en
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: '5432'
+      DB_DATABASE: plant_bep_browser_ci
+      DB_USERNAME: plant_bep_browser_ci
+      DB_PASSWORD: disposable-browser-ci
+      DB_URL: ''
+      DB_SSLMODE: disable
+      BEP_WEATHER_ENABLED: 'false'
+      BEP_COPILOT_ENABLED: 'false'
+      GEMINI_API_KEY: ''
+      TELEGRAM_BOT_TOKEN: ''
+      TELEGRAM_CHAT_ID: ''
+      BROADCAST_CONNECTION: 'null'
+      VITE_REVERB_APP_KEY: ''
+      BEP_BROWSER_FIXTURE: '1'
+      BEP_BROWSER_OUTPUT: ${{ runner.temp }}/bep-browser-output
+      BEP_BROWSER_FIXTURE_FILE: ${{ runner.temp }}/bep-browser-fixture.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, dom, curl, pdo_pgsql
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install locked application dependencies and Chromium
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci --no-audit --no-fund
+          npm run build
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+      - name: Prepare disposable database and synthetic fixture
+        run: |
+          set -euo pipefail
+          cp .env.example .env
+          php artisan key:generate --force
+          php artisan migrate --force
+          password=$(openssl rand -hex 24)
+          echo "::add-mask::$password"
+          echo "BEP_BROWSER_PASSWORD=$password" >> "$GITHUB_ENV"
+          BEP_BROWSER_PASSWORD="$password" php tests/browser/seed_demo.php "$BEP_BROWSER_FIXTURE_FILE"
+      - name: Exercise local application and capture real screenshots
+        run: |
+          set -euo pipefail
+          php artisan serve --host=127.0.0.1 --port=8000 >"$RUNNER_TEMP/bep-server.log" 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/login >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/login >/dev/null
+          python tests/browser/verify_demo.py
+      - name: Save synthetic screenshots and test receipt privately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-browser-evidence
+          path: ${{ runner.temp }}/bep-browser-output/
+          if-no-files-found: warn
+          retention-days: 7

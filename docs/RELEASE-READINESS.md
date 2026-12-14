@@ -18,8 +18,10 @@ Derived from the May 2026 implementation associated with ICTIIA 2026 (DOI 10.110
 - [ ] Verify exact dependency license text/notices and firmware library identities; confirm project copyright and contributor/institutional acknowledgments.
 - [x] Baseline CI: PHP lint, frontend build, 97 PHP tests / 302 assertions (one PostgreSQL-only skip); isolated PostgreSQL migration and 2 installation/evaluation tests / 16 assertions.
 - [x] Dependency remediation branch: strict Composer and npm advisory audits reported zero vulnerabilities; Vite 8 build and the same PHP tests passed. Verified locks imported without the temporary write-enabled workflow.
-- [ ] Re-run all CI on integrated main, including PostgreSQL with updated locks. Verify interactive administrator provisioning, manual browser/security acceptance, and final dependency notices.
-- [ ] Compile firmware and verify TLS and least-privilege ingestion access using a disposable project; never connect tests to production.
+- [x] Integrated main CI run 49261070039: all three jobs passed, including PostgreSQL 17 and strict dependency advisory checks.
+- [ ] Verify interactive administrator provisioning, browser/security acceptance, and final dependency notices.
+- [ ] Firmware compilation and isolated Chromium screenshot workflow configured; await actual results. Verify TLS and least-privilege ingestion access using a disposable project; never connect tests to production.
+- [ ] Replace historical static CDN chart scripts with audited local dependencies before claiming fully offline operation.
 - [ ] Verify historical credential rotation/revocation where appropriate outside this release.
 - [ ] Finalize documentation, demonstration and release metadata. Make public only after owner review and acceptance.
 - [ ] Publish a versioned release and apply for Codex for Open Source using verified evidence, without unsupported adoption claims.

@@ -1,0 +1,134 @@
+"""Actual Chromium verification against an isolated local application."""
+import json
+import os
+import pathlib
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright, expect
+
+BASE = "http://127.0.0.1:8000"
+STATIC = {
+    "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js",
+    "https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js",
+}
+output = pathlib.Path(os.environ["BEP_BROWSER_OUTPUT"])
+output.mkdir(parents=True, exist_ok=True)
+fixture = json.loads(pathlib.Path(os.environ["BEP_BROWSER_FIXTURE_FILE"]).read_text())
+sessions = fixture["sessions"]
+errors, failures, blocked, static_requests = [], [], [], []
+checks = []
+
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    context = browser.new_context(viewport={"width": 1440, "height": 960}, color_scheme="light",
+                                  reduced_motion="reduce", service_workers="block")
+
+    def route_request(route):
+        url = route.request.url
+        parsed = urlparse(url)
+        if parsed.scheme == "http" and parsed.netloc == "127.0.0.1:8000":
+            route.continue_()
+        elif url in STATIC and route.request.resource_type == "script" and route.request.method == "GET":
+            static_requests.append(url)
+            route.continue_()
+        else:
+            # Never send application data to another origin. No research APIs are permitted.
+            blocked.append({"origin": parsed.netloc, "type": route.request.resource_type})
+            route.abort()
+
+    context.route("**/*", route_request)
+    page = context.new_page()
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("response", lambda response: failures.append({"path": urlparse(response.url).path, "status": response.status})
+            if response.status >= 500 else None)
+
+    def capture(name):
+        page.screenshot(path=str(output / (name + ".png")), animations="disabled", full_page=True)
+
+    def visit(path):
+        response = page.goto(BASE + path, wait_until="load")
+        assert response and response.ok, f"Navigation failed: {path}"
+        return response
+
+    visit("/dashboard")
+    expect(page).to_have_url(BASE + "/login")
+    checks.append("Guest redirected to login")
+    capture("01-login")
+    page.locator("#email").fill("researcher@example.invalid")
+    page.locator("#password").fill(os.environ["BEP_BROWSER_PASSWORD"])
+    page.locator('button[type="submit"]').click()
+    expect(page).to_have_url(BASE + "/dashboard")
+    page.wait_for_function("window.Chart && Chart.getChart('temperatureChart')?.data.datasets[0].data.length > 0")
+    page.wait_for_timeout(1000)
+    capture("02-dashboard")
+    stats = context.request.get(BASE + "/api/dashboard/stats")
+    assert stats.ok and stats.json()["success"]
+    checks.append("Login, dashboard, rendered chart and statistics API")
+
+    visit("/plants")
+    expect(page.get_by_text("Demo tomato", exact=True).first).to_be_visible()
+    capture("03-plants")
+    visit("/locations")
+    expect(page.get_by_text("Synthetic Chamber A", exact=True).first).to_be_visible()
+    capture("04-locations")
+    checks.append("Synthetic plants and locations visible")
+
+    visit("/experiments")
+    for session in sessions:
+        expect(page.get_by_text(session["name"], exact=True).first).to_be_visible()
+    capture("05-experiments")
+    first = sessions[0]
+    visit("/experiments/" + str(first["id"]))
+    page.wait_for_function("window.Chart && Chart.getChart('expTemperatureChart')?.data.datasets[0].data.length > 0")
+    expect(page.locator("#experiment-events")).to_contain_text("Synthetic light stimulus on")
+    expect(page.locator("#experiment-events")).to_contain_text("Synthetic light stimulus off")
+    page.wait_for_timeout(1000)
+    capture("06-experiment-detail")
+    checks.append("Session detail, environmental chart and stimulus annotations")
+
+    url = BASE + "/experiments/" + str(first["id"]) + "/export/"
+    exported = context.request.get(url + "json")
+    assert exported.ok
+    data = exported.json()
+    assert data["experiment"]["name"] == first["name"]
+    assert len(data["sensor_logs"]) == 60 and len(data["events"]) == 2
+    csv = context.request.get(url + "csv")
+    assert csv.ok and "experiment_name" in csv.text() and first["name"] in csv.text()
+    checks.append("JSON and CSV export contain only expected synthetic session records")
+
+    visit("/experiments/compare")
+    capture("07-comparison")
+    checks.append("Comparison page rendered (comparison selection not yet exercised)")
+
+    page.set_viewport_size({"width": 390, "height": 844})
+    visit("/dashboard")
+    page.wait_for_function("window.Chart && Chart.getChart('temperatureChart')?.data.datasets[0].data.length > 0")
+    page.wait_for_timeout(1000)
+    capture("08-mobile-dashboard")
+    checks.append("Mobile viewport captured; layout requires visual review")
+
+    page.locator('form[action$="/logout"] button').click()
+    expect(page).to_have_url(BASE + "/login")
+    visit("/dashboard")
+    expect(page).to_have_url(BASE + "/login")
+    checks.append("Logout revokes dashboard access")
+    context.close()
+    browser.close()
+
+receipt = {
+    "status": "PASS" if not errors and not failures and not blocked else "FAIL",
+    "fixture": fixture,
+    "checks": checks,
+    "page_errors": errors,
+    "http_5xx": failures,
+    "blocked_nonallowlisted_requests": blocked,
+    "allowed_static_cdn_assets": sorted(set(static_requests)),
+    "screenshots": sorted(x.name for x in output.glob("*.png")),
+    "limitations": [
+        "Synthetic data only; no biological signals or production services.",
+        "Two historical static CDN chart assets allowed; offline bundling remains a release task.",
+        "Mobile screenshots require manual review; no hardware or live deployment validation."
+    ]
+}
+(output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+print(json.dumps(receipt, indent=2))
+assert receipt["status"] == "PASS", "Browser checks recorded errors"
