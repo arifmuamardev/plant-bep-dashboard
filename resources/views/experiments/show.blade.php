@@ -41,6 +41,7 @@
                 class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-secondary-300 hover:bg-secondary-50 text-secondary-700 text-sm font-medium rounded-lg shadow-sm transition-colors">
                 JSON
             </a>
+            @if(config('services.gemini.enabled', false) && filled(config('services.gemini.key')))
             <a href="{{ route('experiments.ai-report', $experiment) }}"
                 class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 text-indigo-700 text-sm font-medium rounded-lg shadow-sm transition-colors">
                 <svg class="w-4 h-4 text-indigo-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -48,6 +49,7 @@
                 </svg>
                 AI Report
             </a>
+            @endif
             <a href="{{ route('experiments.edit', $experiment) }}"
                 class="inline-flex items-center gap-2 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg shadow-sm transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -18,3 +18,7 @@ Install the exact dependencies in [.github/workflows/hardware-demo-verification.
 - Validate offline SD logging, reconnect behavior and controlled test ingestion using synthetic readings only.
 
 Compilation is not a successful hardware, TLS, or ingestion test. No real device testing is claimed.
+
+## Verified compile receipt
+
+GitHub Actions run 49261897819: generic ESP32 compilation passed. Program storage: 1,234,568 / 1,310,720 bytes (94%; 76,152 bytes spare). Static dynamic memory: 51,936 / 327,680 bytes (15%; runtime heap not measured). LiquidCrystal I2C 1.1.2 warned that its declared AVR architecture may be incompatible with ESP32. This is a compilation success with a compatibility warning, not real-device acceptance. Avoid adding firmware features without reviewing flash/partition capacity.

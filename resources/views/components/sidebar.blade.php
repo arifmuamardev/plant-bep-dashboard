@@ -1,4 +1,4 @@
-<aside class="w-64 bg-white dark:bg-secondary-900 shadow-sm border-r border-secondary-200 dark:border-secondary-800 min-h-screen transition-colors duration-200">
+<aside class="w-full lg:w-64 bg-white dark:bg-secondary-900 shadow-sm border-r border-secondary-200 dark:border-secondary-800 lg:min-h-screen transition-colors duration-200">
     <nav class="mt-5 px-2 space-y-1">
         <!-- Dashboard -->
         <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'bg-primary-50 dark:bg-primary-950/20 border-primary-500 text-primary-700 dark:text-primary-400' : 'border-transparent text-secondary-600 dark:text-secondary-400 hover:bg-secondary-50 dark:hover:bg-secondary-800 hover:text-secondary-900 dark:hover:text-white' }} group flex items-center px-3 py-2 text-sm font-medium border-l-4 transition">

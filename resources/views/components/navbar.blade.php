@@ -1,18 +1,18 @@
 <nav class="bg-white dark:bg-secondary-900 shadow-sm border-b border-secondary-200 dark:border-secondary-800 transition-colors duration-200">
     <div class="px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
+        <div class="flex flex-wrap items-center justify-between gap-2 py-2 sm:h-16 sm:flex-nowrap sm:py-0">
             <!-- Logo & Title -->
             <div class="flex items-center">
                 <div class="flex-shrink-0 flex items-center">
                     <svg class="h-8 w-8 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
                     </svg>
-                    <span class="ml-2 text-xl font-semibold text-secondary-900 dark:text-white">Dashboard IoT</span>
+                    <span class="ml-2 text-base sm:text-xl font-semibold text-secondary-900 dark:text-white">Dashboard IoT</span>
                 </div>
             </div>
 
             <!-- Right Side -->
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
 
                 <!-- Dark Mode Toggler -->
                 <button onclick="toggleDarkMode()"

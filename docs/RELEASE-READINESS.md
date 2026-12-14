@@ -25,3 +25,7 @@ Derived from the May 2026 implementation associated with ICTIIA 2026 (DOI 10.110
 - [ ] Verify historical credential rotation/revocation where appropriate outside this release.
 - [ ] Finalize documentation, demonstration and release metadata. Make public only after owner review and acceptance.
 - [ ] Publish a versioned release and apply for Codex for Open Source using verified evidence, without unsupported adoption claims.
+
+## Firmware and browser verification — run 49261897819
+
+Both jobs passed on the private candidate. ESP32 generic target compiled: 1,234,568 of 1,310,720 bytes program storage (94%) and 51,936 of 327,680 bytes static dynamic memory (15%). LiquidCrystal I2C declares AVR compatibility only; physical LCD/device, TLS and RLS remain unverified. Chromium verified authentication, charts, two synthetic sessions (120 environmental rows, four events, zero biological readings), exports and logout; no page errors or HTTP 5xx responses were reported. The eight screenshots were visually reviewed: desktop dashboard and experiment detail render useful data, comparison was empty, and the 390px mobile capture expanded to 941px due to overflow and an offscreen copilot drawer. Desktop experiment list also exceeded viewport by 24px. Responsive navigation, disabled-AI visibility and actual comparison selection were subsequently addressed in source and tests; new evidence required before acceptance. No screenshot from this run is yet a final release screenshot.

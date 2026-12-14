@@ -75,6 +75,7 @@ with sync_playwright() as p:
     visit("/experiments")
     for session in sessions:
         expect(page.get_by_text(session["name"], exact=True).first).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "Desktop experiment list overflows viewport"
     capture("05-experiments")
     first = sessions[0]
     visit("/experiments/" + str(first["id"]))
@@ -96,15 +97,27 @@ with sync_playwright() as p:
     checks.append("JSON and CSV export contain only expected synthetic session records")
 
     visit("/experiments/compare")
+    for session in sessions:
+        page.locator(f'#exp-list input[type="checkbox"][value="{session["id"]}"]').check()
+    page.wait_for_function("window.Chart && Chart.getChart('compareChart')?.data.datasets.length >= 2 && Chart.getChart('compareChart').data.datasets.every(d => d.data.length > 0)")
+    expect(page.locator("#chart-card")).to_be_visible()
+    page.wait_for_timeout(500)
     capture("07-comparison")
-    checks.append("Comparison page rendered (comparison selection not yet exercised)")
+    checks.append("Two synthetic sessions selected and comparison chart rendered")
 
     page.set_viewport_size({"width": 390, "height": 844})
     visit("/dashboard")
     page.wait_for_function("window.Chart && Chart.getChart('temperatureChart')?.data.datasets[0].data.length > 0")
     page.wait_for_timeout(1000)
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "Mobile dashboard overflows viewport"
+    expect(page.locator("#copilot-trigger")).to_have_count(0)
+    expect(page.locator("#app-sidebar")).not_to_be_visible()
+    page.locator("#mobile-menu-toggle").click()
+    expect(page.locator("#app-sidebar")).to_be_visible()
+    page.locator("#mobile-menu-toggle").click()
+    expect(page.locator("#app-sidebar")).not_to_be_visible()
     capture("08-mobile-dashboard")
-    checks.append("Mobile viewport captured; layout requires visual review")
+    checks.append("390px viewport: no page overflow, mobile navigation and disabled copilot verified")
 
     page.locator('form[action$="/logout"] button').click()
     expect(page).to_have_url(BASE + "/login")

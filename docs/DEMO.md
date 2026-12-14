@@ -31,3 +31,7 @@ Stop the local development server. Remove or recreate only the disposable databa
 ## Verification status
 
 The initial CI verified migration, seed creation, dashboard access and a synthetic experiment evaluation/export on PostgreSQL 17. A manual interactive browser walkthrough, screenshots and actual device ingestion verification are still pending.
+
+## Browser evidence
+
+Private CI run 49261897819 exercised actual Chromium and generated eight screenshots. Fixture: two sessions, 120 synthetic environmental readings, four light stimulus events, no biological voltage measurements. The first desktop screens showed data successfully; the mobile overflow and empty comparison screenshot triggered UI and test improvements. Re-run and review the revised screenshots before including them in public documentation.

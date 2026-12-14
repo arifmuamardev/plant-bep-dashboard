@@ -10,7 +10,7 @@
 </button>
 
 {{-- Slide-Over Copilot Drawer --}}
-<div id="copilot-drawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-white/95 dark:bg-secondary-900/95 backdrop-blur-xl border-l border-secondary-200/50 dark:border-secondary-800/50 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col h-screen">
+<div id="copilot-drawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-white/95 dark:bg-secondary-900/95 backdrop-blur-xl border-l border-secondary-200/50 dark:border-secondary-800/50 shadow-2xl z-50 hidden flex-col h-screen">
     
     {{-- Header --}}
     <div class="p-4 border-b border-secondary-100 dark:border-secondary-800 flex items-center justify-between bg-secondary-50/50 dark:bg-secondary-950/20">
@@ -100,13 +100,15 @@
 
         // 1. Toggle Drawer Action
         trigger.addEventListener('click', function () {
-            drawer.classList.remove('translate-x-full');
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
             isDrawerOpen = true;
             input.focus();
         });
 
         closeBtn.addEventListener('click', function () {
-            drawer.classList.add('translate-x-full');
+            drawer.classList.remove('flex');
+            drawer.classList.add('hidden');
             isDrawerOpen = false;
         });
 
